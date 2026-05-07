@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.so
+.venv/
+venv/
+ENV/
+.env
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+#Dokis
+Doks/
+
+# Frontend/Electron build artifacts
+build/
+dist/
+frontend/dist/
+
+# Electron package outputs
+*.exe
+*.blockmap
+win-unpacked/

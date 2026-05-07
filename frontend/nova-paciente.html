@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Paciente — GestanteSaúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root {
+    --rose-50: #fff0f3;
+    --rose-100: #ffd6de;
+    --rose-200: #ffadc0;
+    --rose-300: #ff7da0;
+    --rose-400: #f24e78;
+    --rose-500: #d93660;
+    --rose-600: #b01f47;
+    --blue-50: #eef4ff;
+    --blue-100: #d5e6ff;
+    --blue-200: #a9cafe;
+    --blue-300: #7aadfa;
+    --blue-400: #4a8ef5;
+    --blue-500: #2b6fd4;
+    --neutral-50: #fafafa;
+    --neutral-100: #f4f4f5;
+    --neutral-200: #e4e4e7;
+    --neutral-300: #d1d1d6;
+    --neutral-400: #9b9ba8;
+    --neutral-500: #6b6b7a;
+    --neutral-700: #2f2f3a;
+    --neutral-900: #141420;
+    --sidebar-w: 260px;
+    --header-h: 64px;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Epilogue', system-ui, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+    --shadow-rose: 0 4px 16px rgba(242,78,120,.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: linear-gradient(180deg, #fdf7fa 0%, #f7f0f4 46%, #f3f5fb 100%);
+    color: var(--neutral-900);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: rgba(255, 255, 255, 0.94);
+    border-right: 1px solid var(--rose-100);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    box-shadow: 8px 0 28px rgba(217, 54, 96, 0.08);
+  }
+
+  .sidebar-logo {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--rose-100);
+  }
+
+  .sidebar-logo .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--rose-200), var(--blue-200));
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .logo-text strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--rose-500);
+  }
+
+  .logo-text span {
+    font-size: 11px;
+    color: var(--neutral-400);
+  }
+
+  .sidebar-user {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--rose-100);
+    background: var(--rose-50);
+  }
+
+  .user-avatar {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, var(--rose-300), var(--blue-300));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: #fff;
+  }
+
+  .user-info p { font-weight: 500; font-size: 13px; color: var(--neutral-700); }
+  .user-info span { font-size: 11px; color: var(--neutral-400); }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+    color: var(--neutral-500);
+    font-size: 13.5px;
+    font-weight: 400;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-item:hover {
+    background: var(--rose-50);
+    color: var(--rose-500);
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, var(--rose-100), var(--blue-50));
+    color: var(--rose-600);
+    font-weight: 500;
+  }
+
+  .nav-icon {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Main */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    height: var(--header-h);
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid var(--rose-100);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+  }
+
+  .topbar-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .topbar-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    background: #fff;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--neutral-500);
+    font-size: 15px;
+    transition: all .18s ease;
+  }
+
+  .topbar-btn:hover {
+    color: var(--rose-500);
+    border-color: var(--rose-200);
+    background: var(--rose-50);
+  }
+
+  .btn-primary {
+    display: flex; align-items: center; gap: 7px;
+    padding: 0 16px;
+    height: 36px;
+    background: var(--rose-400);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow-rose);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--rose-500);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(217, 54, 96, 0.22);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .canvas {
+    flex: 1;
+    padding: 32px 28px;
+    overflow-y: auto;
+  }
+
+  /* Wizard */
+  .wizard-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .wizard-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 0 8px;
+  }
+
+  .wizard-header h1 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--neutral-900);
+    margin-bottom: 8px;
+  }
+
+  .wizard-header p {
+    color: var(--neutral-500);
+    font-size: 14px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .progress-container {
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 214, 222, 0.7);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: 0 8px 22px rgba(43, 111, 212, 0.06);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--neutral-200);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose-400), var(--blue-400));
+    border-radius: 99px;
+    transition: width .3s ease;
+  }
+
+  .progress-text {
+    text-align: center;
+    font-size: 12px;
+    color: var(--neutral-400);
+  }
+
+  .step-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--rose-100);
+    padding: 30px;
+    box-shadow: 0 14px 36px rgba(25, 26, 39, 0.08);
+  }
+
+  .step-card h2 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--neutral-700);
+    margin-bottom: 22px;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 500;
+    font-size: 13.5px;
+    color: var(--neutral-700);
+    margin-bottom: 8px;
+  }
+
+  .form-group input[type="text"],
+  .form-group input[type="date"],
+  .form-group input[type="time"],
+  .form-group input[type="number"],
+  .form-group select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--neutral-700);
+    background: #fcfcff;
+    outline: none;
+    transition: border .15s, box-shadow .15s, background .15s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--rose-300);
+    box-shadow: 0 0 0 4px rgba(242, 78, 120, 0.12);
+    background: #fff;
+  }
+
+  .form-group input::placeholder {
+    color: var(--neutral-400);
+  }
+
+  .form-group.required label::after {
+    content: " *";
+    color: var(--rose-400);
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 12px;
+  }
+
+  .radio-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border: 2px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all .18s;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: var(--neutral-500);
+    background: #fff;
+    user-select: none;
+  }
+
+  .radio-option:hover {
+    border-color: var(--rose-300);
+    background: var(--rose-50);
+    color: var(--rose-500);
+  }
+
+  .radio-option.selected {
+    border-color: var(--rose-400);
+    background: linear-gradient(135deg, #fff0f5, #fff);
+    color: var(--rose-600);
+    box-shadow: 0 4px 14px rgba(242, 78, 120, 0.18);
+    transform: scale(1.02);
+  }
+
+  .radio-option.selected::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 12px;
+    margin-right: 6px;
+    color: var(--rose-400);
+  }
+
+  .radio-option input {
+    display: none;
+  }
+
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all .15s;
+    background: #fff;
+  }
+
+  .checkbox-option:hover {
+    border-color: var(--rose-300);
+  }
+
+  .checkbox-option.selected {
+    border-color: var(--rose-400);
+    background: linear-gradient(135deg, #fff6f9, #ffffff);
+    box-shadow: 0 8px 18px rgba(242, 78, 120, 0.12);
+  }
+
+  .checkbox-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--rose-400);
+  }
+
+  .conditional-field {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--blue-50);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--blue-200);
+  }
+
+  .conditional-field.show {
+    display: block;
+  }
+
+  .wizard-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+
+  .wizard-nav .btn-back {
+    background: var(--neutral-100);
+    color: var(--neutral-700);
+    border: 1px solid var(--neutral-200);
+    box-shadow: none;
+  }
+
+  .wizard-nav .btn-next {
+    background: var(--rose-400);
+    color: #fff;
+    padding: 0 24px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    box-shadow: var(--shadow-rose);
+  }
+
+  .wizard-nav .btn-next:hover {
+    background: var(--rose-500);
+    transform: translateY(-1px);
+  }
+
+  .wizard-nav .btn-next:disabled {
+    background: var(--neutral-300);
+    cursor: not-allowed;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .summary-item {
+    padding: 12px;
+    background: var(--neutral-50);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--neutral-200);
+  }
+
+  .summary-item .label {
+    font-size: 11px;
+    color: var(--neutral-400);
+    text-transform: uppercase;
+  }
+
+  .summary-item .value {
+    font-weight: 500;
+    color: var(--neutral-700);
+    margin-top: 4px;
+  }
+
+  .success-message {
+    text-align: center;
+    padding: 40px;
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    background: #e6f7f1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 36px;
+    color: #1e9e75;
+  }
+
+  .success-message h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--neutral-700);
+    margin-bottom: 8px;
+  }
+
+  .success-message p {
+    color: var(--neutral-500);
+    margin-bottom: 24px;
+  }
+
+  .sidebar-section {
+    padding: 12px 12px 4px;
+  }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--neutral-400);
+    padding: 0 8px;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid var(--rose-100);
+  }
+
+  @media (max-width: 1024px) {
+    :root { --sidebar-w: 220px; }
+    .canvas { padding: 24px 18px; }
+    .step-card { padding: 24px; }
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .topbar { padding: 0 14px; }
+    .topbar-title { font-size: 18px; }
+    .wizard-header h1 { font-size: 24px; }
+    .step-card h2 { font-size: 19px; }
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">🌸</div>
+      <div class="logo-text">
+        <strong>GestanteSaúde</strong>
+        <span>Novo Cadastro</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">DS</div>
+    <div class="user-info">
+      <p>Dra. Sara Monteiro</p>
+      <span>Obstetra · CRM 54.821</span>
+    </div>
+  </div>
+
+  <nav style="flex:1; padding:12px; overflow-y:auto;">
+    <div class="nav-item" onclick="window.location.href='index.html'">
+      <div class="nav-icon"><i class="fa-solid fa-arrow-left"></i></div>
+      Voltar ao Dashboard
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="nav-item">
+      <div class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      Sair
+    </button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title">Nova Paciente</div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-house"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="canvas">
+    <div class="wizard-container">
+      <div class="wizard-header">
+        <h1>Cadastro de Nova Paciente</h1>
+        <p>Preencha os dados abaixo para cadastrar uma nova gestante</p>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 5%"></div>
+        </div>
+        <div class="progress-text">
+          Step <span id="stepNum">1</span> de <span id="totalSteps">18</span>
+        </div>
+      </div>
+
+      <div class="step-card" id="stepCard">
+        <!-- Step 1: Nome -->
+        <div class="step" data-step="1">
+          <h2>Nome da gestante</h2>
+          <div class="form-group required">
+            <label>Nome Completo</label>
+            <input type="text" id="nome_gestante" placeholder="Digite o nome completo" required>
+          </div>
+          <div class="form-group required">
+            <label>Unidade de Saúde</label>
+            <select id="unidade_saude">
+              <option value="">Selecione a unidade</option>
+              <option value="UBS Centro">UBS Centro</option>
+              <option value="UBS Norte">UBS Norte</option>
+              <option value="UBS Sul">UBS Sul</option>
+              <option value="UBS Leste">UBS Leste</option>
+              <option value="UBS Oeste">UBS Oeste</option>
+              <option value="AMA/PS">AMA/PS</option>
+              <option value="Hospital">Hospital</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: Pré-natal -->
+        <div class="step" data-step="2" style="display:none">
+          <h2>Início do Pré-natal</h2>
+          <div class="form-group required">
+            <label>O pré-natal começou antes de 12 semanas?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'inicio_pre_natal_antes_12s', true)">
+                <input type="radio" name="inicio_pre_natal_antes_12s" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'inicio_pre_natal_antes_12s', false)">
+                <input type="radio" name="inicio_pre_natal_antes_12s" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_inicio_pre_natal">
+            <div class="form-group required">
+              <label>Quantas semanas tinha no início do pré-natal?</label>
+              <input type="number" id="inicio_pre_natal_semanas" placeholder="Semanas" min="1" max="42">
+            </div>
+            <div class="form-group">
+              <label>Observações sobre início do pré-natal</label>
+              <input type="text" id="inicio_pre_natal_observacao" placeholder="Observações (opcional)">
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Número de consultas de pré-natal realizadas</label>
+            <input type="number" id="consultas_pre_natal" placeholder="Quantidade" min="0">
+          </div>
+        </div>
+
+        <!-- Step 3: Vacinas -->
+        <div class="step" data-step="3" style="display:none">
+          <h2>Vacinação</h2>
+          <div class="form-group required">
+            <label>Status das vacinas está completo?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'vacinas_completas', true)">
+                <input type="radio" name="vacinas_completas" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'vacinas_completas', false)">
+                <input type="radio" name="vacinas_completas" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Teve vacina de COVID?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'tem_vacina_covid', true)">
+                <input type="radio" name="tem_vacina_covid" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'tem_vacina_covid', false)">
+                <input type="radio" name="tem_vacina_covid" value="false"> Não
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Plano de Parto -->
+        <div class="step" data-step="4" style="display:none">
+          <h2>Plano de Parto</h2>
+          <div class="form-group required">
+            <label>Possui plano de parto?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'plano_parto', true)">
+                <input type="radio" name="plano_parto" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'plano_parto', false)">
+                <input type="radio" name="plano_parto" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Plano de parto foi entregue por qual unidade?</label>
+            <select id="plano_parto_entregue_por_unidade">
+              <option value="Nenhuma">Selecione...</option>
+              <option value="UBS Centro">UBS Centro</option>
+              <option value="UBS Norte">UBS Norte</option>
+              <option value="UBS Sul">UBS Sul</option>
+              <option value="AMA/PS">AMA/PS</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 5: Grupos e Odontologia -->
+        <div class="step" data-step="5" style="display:none">
+          <h2>Avaliações</h2>
+          <div class="form-group required">
+            <label>Participou de grupos de gestantes?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'participou_grupos', true)">
+                <input type="radio" name="participou_grupos" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'participou_grupos', false)">
+                <input type="radio" name="participou_grupos" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Realizou avaliação odontológica?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'avaliacao_odontologica', true)">
+                <input type="radio" name="avaliacao_odontologica" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'avaliacao_odontologica', false)">
+                <input type="radio" name="avaliacao_odontologica" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Foi realizada estratificação de risco?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'estratificacao', true)">
+                <input type="radio" name="estratificacao" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'estratificacao', false)">
+                <input type="radio" name="estratificacao" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_estratificacao">
+            <div class="form-group">
+              <label>Qual o problema identificado?</label>
+              <input type="text" id="estratificacao_problema" placeholder="Descreva...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6: Cartão e Bolsa -->
+        <div class="step" data-step="6" style="display:none">
+          <h2>Documentação</h2>
+          <div class="form-group required">
+            <label>Cartão de pré-natal está completo?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'cartao_pre_natal_completo', true)">
+                <input type="radio" name="cartao_pre_natal_completo" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'cartao_pre_natal_completo', false)">
+                <input type="radio" name="cartao_pre_natal_completo" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Possui Bolsa Família?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'possui_bolsa_familia', true)">
+                <input type="radio" name="possui_bolsa_familia" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'possui_bolsa_familia', false)">
+                <input type="radio" name="possui_bolsa_familia" value="false"> Não
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 7: História Obstétrica -->
+        <div class="step" data-step="7" style="display:none">
+          <h2>História Obstétrica</h2>
+          <div class="form-group required">
+            <label>Já ganhou a criança antes?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'ja_ganhou_crianca', true)">
+                <input type="radio" name="ja_ganhou_crianca" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'ja_ganhou_crianca', false)">
+                <input type="radio" name="ja_ganhou_crianca" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_ja_ganhou">
+            <div class="form-group">
+              <label>Data (para gêmeos ou mais)</label>
+              <input type="date" id="data_ganhou_crianca">
+            </div>
+          </div>
+          <div class="form-group required" id="group_qtd_filhos">
+            <label>Quantidade de filhos</label>
+            <input type="number" id="quantidade_filhos" placeholder="Quantidade" min="0" value="0">
+          </div>
+          <div class="conditional-field" id="cond_filhos">
+            <div class="form-group">
+              <label>Gêneros dos filhos (opcional)</label>
+              <input type="text" id="generos_filhos" placeholder="Ex: Masculino, Feminino...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 8: Método Preventivo -->
+        <div class="step" data-step="8" style="display:none">
+          <h2>Método Preventivo</h2>
+          <div class="form-group required">
+            <label>Método preventivo atual</label>
+            <select id="metodo_preventivo">
+              <option value="">Selecione...</option>
+              <option value="DIU">DIU</option>
+              <option value="Implant">Implante</option>
+              <option value="Injetável">Injetável</option>
+              <option value="Preservativo">Preservativo</option>
+              <option value="Laqueadura">Laqueadura</option>
+              <option value="Vasectomia">Vasectomia</option>
+              <option value="Tabelinha">Tabelinha</option>
+              <option value="Nenhum">Nenhum</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+          <div class="conditional-field" id="cond_metodo">
+            <div class="form-group">
+              <label>Especifique</label>
+              <input type="text" id="metodo_preventivo_outros" placeholder="Outro método...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 9: Datas -->
+        <div class="step" data-step="9" style="display:none">
+          <h2>Datas da Gestação</h2>
+          <div class="form-group required">
+            <label>Data da Última Menstruação (DUM)</label>
+            <input type="date" id="dum">
+          </div>
+          <div class="form-group required">
+            <label>Data Provável do Parto (DPP)</label>
+            <input type="date" id="dpp">
+          </div>
+        </div>
+
+        <!-- Step 10: KIT -->
+        <div class="step" data-step="10" style="display:none">
+          <h2>KIT</h2>
+          <div class="form-group required">
+            <label>Ganhou o KIT?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'ganhou_kit', true)">
+                <input type="radio" name="ganhou_kit" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'ganhou_kit', false)">
+                <input type="radio" name="ganhou_kit" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_kit">
+            <div class="form-group">
+              <label>Tipo de KIT (selecione pelo menos um)</label>
+              <div class="checkbox-group">
+                <label class="checkbox-option" onclick="toggleCheck(this)">
+                  <input type="checkbox" id="kit_mp"> MP (Mae Piraense)
+                </label>
+                <label class="checkbox-option" onclick="toggleCheck(this)">
+                  <input type="checkbox" id="kit_fm"> FM (Filhos de Minas)
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 11: Agendamento -->
+        <div class="step" data-step="11" style="display:none">
+          <h2>Próxima Avaliação</h2>
+          <div class="form-group required">
+            <label>Deseja agendar a próxima avaliação?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'agendar_avaliacao', true)">
+                <input type="radio" name="agendar_avaliacao" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'agendar_avaliacao', false)">
+                <input type="radio" name="agendar_avaliacao" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_agendamento">
+            <div class="form-group">
+              <label>Quando marcar para a próxima avaliação?</label>
+              <input type="date" id="proxima_avaliacao">
+            </div>
+            <div class="form-group">
+              <label>Hora da próxima avaliação</label>
+              <input type="time" id="proxima_avaliacao_hora" value="08:00">
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--neutral-400); margin-top:12px">
+            <i class="fa-solid fa-info-circle"></i> Pacientes com estratificação de risco ou que já tenham ganho não permitem agendamento.
+          </p>
+        </div>
+
+        <!-- Step 12: Resumo -->
+        <div class="step" data-step="12" style="display:none">
+          <h2>Resumo do Cadastro</h2>
+          <div class="summary-grid" id="summaryGrid">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="step" data-step="13" style="display:none">
+          <div class="success-message">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Cadastro Realizado!</h2>
+            <p>Paciente cadastrada com sucesso.</p>
+            <button class="btn-primary" onclick="window.location.href='index.html'">
+              <i class="fa-solid fa-house"></i> Voltar ao Dashboard
+            </button>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button class="btn-primary btn-back" id="btnBack" onclick="prevStep()" style="display:none">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+          <button class="btn-next" id="btnNext" onclick="nextStep()">
+            Próximo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const totalSteps = 12;
+let currentStep = 1;
+const formData = {};
+const API_BASE_URL = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+
+function updateProgress() {
+  const pct = Math.min((currentStep / totalSteps) * 100, 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('stepNum').textContent = currentStep;
+  const wizardNav = document.querySelector('.wizard-nav');
+  
+  document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
+  const currentEl = document.querySelector(`.step[data-step="${currentStep}"]`);
+  currentEl.style.display = 'block';
+
+  if (currentStep === 13) {
+    wizardNav.style.display = 'none';
+    return;
+  }
+  wizardNav.style.display = 'flex';
+  
+  currentEl.querySelectorAll('.checkbox-option').forEach(opt => {
+    const cb = opt.querySelector('input[type="checkbox"]');
+    if (cb && cb.checked) opt.classList.add('selected');
+    else opt.classList.remove('selected');
+  });
+  
+  document.getElementById('btnBack').style.display = currentStep > 1 ? 'flex' : 'none';
+  
+  const btnNext = document.getElementById('btnNext');
+  if (currentStep === totalSteps) {
+    btnNext.innerHTML = 'Cadastrar <i class="fa-solid fa-check"></i>';
+    btnNext.onclick = submitForm;
+  } else if (currentStep === 12) {
+    btnNext.innerHTML = 'Revisar <i class="fa-solid fa-arrow-right"></i>';
+    updateSummary();
+  } else {
+    btnNext.innerHTML = 'Próximo <i class="fa-solid fa-arrow-right"></i>';
+    btnNext.onclick = nextStep;
+  }
+}
+
+function nextStep() {
+  if (validateStep()) {
+    saveStepData();
+    if (currentStep < totalSteps) {
+      currentStep++;
+      updateProgress();
+    }
+  }
+}
+
+function prevStep() {
+  if (currentStep > 1) {
+    currentStep--;
+    updateProgress();
+  }
+}
+
+function selectRadio(el, field, value) {
+  const radio = el.querySelector('input[type="radio"]');
+  if (radio) radio.checked = true;
+  el.closest('.radio-group').querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  formData[field] = value;
+  
+  if (field === 'inicio_pre_natal_antes_12s') {
+    document.getElementById('cond_inicio_pre_natal').classList.toggle('show', value === true);
+  }
+  if (field === 'estratificacao') {
+    document.getElementById('cond_estratificacao').classList.toggle('show', value === true);
+  }
+  if (field === 'ja_ganhou_crianca') {
+    document.getElementById('cond_ja_ganhou').classList.toggle('show', value === true);
+  }
+  if (field === 'ganhou_kit') {
+    document.getElementById('cond_kit').classList.toggle('show', value === true);
+  }
+  if (field === 'agendar_avaliacao') {
+    document.getElementById('cond_agendamento').classList.toggle('show', value === true);
+  }
+}
+
+function toggleCheck(el) {
+  const cb = el.querySelector('input[type="checkbox"]');
+  if (cb) {
+    cb.checked = !cb.checked;
+  }
+  el.classList.toggle('selected');
+}
+
+function saveStepData() {
+  document.querySelector(`.step[data-step="${currentStep}"]`).querySelectorAll('input, select').forEach(input => {
+    if (input.type === 'radio') return;
+    if (input.type === 'checkbox') {
+      formData[input.id] = input.checked;
+      return;
+    }
+    formData[input.id] = input.value;
+  });
+}
+
+function validateStep() {
+  const step = document.querySelector(`.step[data-step="${currentStep}"]`);
+  const required = step.querySelectorAll('[required]');
+  for (let input of required) {
+    if (input.closest('.conditional-field') && !input.closest('.conditional-field').classList.contains('show')) continue;
+    if (input.type === 'radio' && !input.checked) continue;
+    if (!input.value && !input.checked) {
+      input.focus();
+      return false;
+    }
+  }
+  const radioGroups = step.querySelectorAll('.radio-group');
+  for (let group of radioGroups) {
+    if (!group.querySelector('.radio-option.selected')) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function updateSummary() {
+  const grid = document.getElementById('summaryGrid');
+  const fields = [
+    ['nome_gestante', 'Nome'],
+    ['unidade_saude', 'Unidade'],
+    ['consultas_pre_natal', 'Consultas Pré-natal'],
+    ['dum', 'DUM'],
+    ['dpp', 'DPP'],
+  ];
+  
+  grid.innerHTML = fields.map(([id, label]) => `
+    <div class="summary-item">
+      <div class="label">${label}</div>
+      <div class="value">${formData[id] || '-'}</div>
+    </div>
+  `).join('');
+}
+
+function calcularSemanasIG(dum) {
+  if (!dum) return null;
+  const dumDate = new Date(dum + 'T00:00:00');
+  if (Number.isNaN(dumDate.getTime())) return null;
+  const now = new Date();
+  const diffMs = now.getTime() - dumDate.getTime();
+  if (diffMs < 0) return null;
+  return Math.floor(diffMs / (1000 * 60 * 60 * 24 * 7));
+}
+
+function montarPayloadPaciente() {
+  const nome = (formData.nome_gestante || '').trim();
+  const semanasIG = calcularSemanasIG(formData.dum);
+  const trimestre = semanasIG == null ? null : (semanasIG <= 12 ? 1 : (semanasIG <= 27 ? 2 : 3));
+  const risco = formData.estratificacao === true ? 'alto' : 'baixo';
+
+  return {
+    nome,
+    ig_semanas: semanasIG,
+    ig_dias: 0,
+    trimestre,
+    risco,
+    observacoes: formData.unidade_saude || null,
+    questionario: formData,
+  };
+}
+
+async function submitForm() {
+  if (formData.ganhou_kit === true) {
+    const kitMp = document.getElementById('kit_mp').checked;
+    const kitFm = document.getElementById('kit_fm').checked;
+    if (!kitMp && !kitFm) {
+      alert('Selecione pelo menos um tipo de KIT.');
+      currentStep = 10;
+      updateProgress();
+      return;
+    }
+  }
+
+  saveStepData();
+  const payload = montarPayloadPaciente();
+  if (!payload.nome) {
+    alert('Informe o nome da gestante antes de cadastrar.');
+    currentStep = 1;
+    updateProgress();
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/pacientes/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const errorBody = await response.json().catch(() => ({}));
+      const detail = errorBody.detail || 'Falha ao cadastrar paciente.';
+      throw new Error(detail);
+    }
+
+    currentStep = 13;
+    updateProgress();
+  } catch (error) {
+    alert(`Erro ao salvar no banco: ${error.message}`);
+  }
+}
+
+document.getElementById('metodo_preventivo').addEventListener('change', function() {
+  document.getElementById('cond_metodo').classList.toggle('show', this.value === 'Outros');
+});
+
+document.getElementById('quantidade_filhos').addEventListener('input', function() {
+  document.getElementById('cond_filhos').classList.toggle('show', parseInt(this.value) > 0);
+});
+
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('dum').setAttribute('max', today);
+document.getElementById('dpp').setAttribute('min', today);
+document.getElementById('proxima_avaliacao').setAttribute('min', today);
+
+updateProgress();
+</script>
+
+</body>
+</html>
