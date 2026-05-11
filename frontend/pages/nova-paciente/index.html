@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Paciente — GestanteSaúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="main.css">
+<script src="main.js"></script>
+</head>
+<body>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title">Nova Paciente</div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-house"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="canvas">
+    <div class="wizard-container">
+      <div class="wizard-header">
+        <h1>Cadastro de Nova Paciente</h1>
+        <p>Preencha os dados abaixo para cadastrar uma nova gestante</p>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 5%"></div>
+        </div>
+        <div class="progress-text">
+          Step <span id="stepNum">1</span> de <span id="totalSteps">18</span>
+        </div>
+      </div>
+
+      <div class="step-card" id="stepCard">
+        <!-- Step 1: Nome -->
+        <div class="step" data-step="1">
+          <h2>Nome da gestante</h2>
+          <div class="form-group required">
+            <label>Nome Completo</label>
+            <input type="text" id="nome_gestante" placeholder="Digite o nome completo" required>
+          </div>
+          <div class="form-group required">
+            <label>Unidade de Saúde</label>
+            <select id="unidade_saude">
+              <option value="">Selecione a unidade</option>
+              <option value="UBS Centro">UBS Centro</option>
+              <option value="UBS Norte">UBS Norte</option>
+              <option value="UBS Sul">UBS Sul</option>
+              <option value="UBS Leste">UBS Leste</option>
+              <option value="UBS Oeste">UBS Oeste</option>
+              <option value="AMA/PS">AMA/PS</option>
+              <option value="Hospital">Hospital</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: Pré-natal -->
+        <div class="step" data-step="2" style="display:none">
+          <h2>Início do Pré-natal</h2>
+          <div class="form-group required">
+            <label>O pré-natal começou antes de 12 semanas?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'inicio_pre_natal_antes_12s', true)">
+                <input type="radio" name="inicio_pre_natal_antes_12s" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'inicio_pre_natal_antes_12s', false)">
+                <input type="radio" name="inicio_pre_natal_antes_12s" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_inicio_pre_natal">
+            <div class="form-group required">
+              <label>Quantas semanas tinha no início do pré-natal?</label>
+              <input type="number" id="inicio_pre_natal_semanas" placeholder="Semanas" min="1" max="42">
+            </div>
+            <div class="form-group">
+              <label>Observações sobre início do pré-natal</label>
+              <input type="text" id="inicio_pre_natal_observacao" placeholder="Observações (opcional)">
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Número de consultas de pré-natal realizadas</label>
+            <input type="number" id="consultas_pre_natal" placeholder="Quantidade" min="0">
+          </div>
+        </div>
+
+        <!-- Step 3: Vacinas -->
+        <div class="step" data-step="3" style="display:none">
+          <h2>Vacinação</h2>
+          <div class="form-group required">
+            <label>Status das vacinas está completo?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'vacinas_completas', true)">
+                <input type="radio" name="vacinas_completas" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'vacinas_completas', false)">
+                <input type="radio" name="vacinas_completas" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Teve vacina de COVID?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'tem_vacina_covid', true)">
+                <input type="radio" name="tem_vacina_covid" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'tem_vacina_covid', false)">
+                <input type="radio" name="tem_vacina_covid" value="false"> Não
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Plano de Parto -->
+        <div class="step" data-step="4" style="display:none">
+          <h2>Plano de Parto</h2>
+          <div class="form-group required">
+            <label>Possui plano de parto?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'plano_parto', true)">
+                <input type="radio" name="plano_parto" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'plano_parto', false)">
+                <input type="radio" name="plano_parto" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Plano de parto foi entregue por qual unidade?</label>
+            <select id="plano_parto_entregue_por_unidade">
+              <option value="Nenhuma">Selecione...</option>
+              <option value="UBS Centro">UBS Centro</option>
+              <option value="UBS Norte">UBS Norte</option>
+              <option value="UBS Sul">UBS Sul</option>
+              <option value="AMA/PS">AMA/PS</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 5: Grupos e Odontologia -->
+        <div class="step" data-step="5" style="display:none">
+          <h2>Avaliações</h2>
+          <div class="form-group required">
+            <label>Participou de grupos de gestantes?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'participou_grupos', true)">
+                <input type="radio" name="participou_grupos" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'participou_grupos', false)">
+                <input type="radio" name="participou_grupos" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Realizou avaliação odontológica?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'avaliacao_odontologica', true)">
+                <input type="radio" name="avaliacao_odontologica" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'avaliacao_odontologica', false)">
+                <input type="radio" name="avaliacao_odontologica" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Foi realizada estratificação de risco?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'estratificacao', true)">
+                <input type="radio" name="estratificacao" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'estratificacao', false)">
+                <input type="radio" name="estratificacao" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_estratificacao">
+            <div class="form-group">
+              <label>Qual o problema identificado?</label>
+              <input type="text" id="estratificacao_problema" placeholder="Descreva...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6: Cartão e Bolsa -->
+        <div class="step" data-step="6" style="display:none">
+          <h2>Documentação</h2>
+          <div class="form-group required">
+            <label>Cartão de pré-natal está completo?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'cartao_pre_natal_completo', true)">
+                <input type="radio" name="cartao_pre_natal_completo" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'cartao_pre_natal_completo', false)">
+                <input type="radio" name="cartao_pre_natal_completo" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label>Possui Bolsa Família?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'possui_bolsa_familia', true)">
+                <input type="radio" name="possui_bolsa_familia" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'possui_bolsa_familia', false)">
+                <input type="radio" name="possui_bolsa_familia" value="false"> Não
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 7: História Obstétrica -->
+        <div class="step" data-step="7" style="display:none">
+          <h2>História Obstétrica</h2>
+          <div class="form-group required">
+            <label>Já ganhou a criança antes?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'ja_ganhou_crianca', true)">
+                <input type="radio" name="ja_ganhou_crianca" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'ja_ganhou_crianca', false)">
+                <input type="radio" name="ja_ganhou_crianca" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_ja_ganhou">
+            <div class="form-group">
+              <label>Data (para gêmeos ou mais)</label>
+              <input type="date" id="data_ganhou_crianca">
+            </div>
+          </div>
+          <div class="form-group required" id="group_qtd_filhos">
+            <label>Quantidade de filhos</label>
+            <input type="number" id="quantidade_filhos" placeholder="Quantidade" min="0" value="0">
+          </div>
+          <div class="conditional-field" id="cond_filhos">
+            <div class="form-group">
+              <label>Gêneros dos filhos (opcional)</label>
+              <input type="text" id="generos_filhos" placeholder="Ex: Masculino, Feminino...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 8: Método Preventivo -->
+        <div class="step" data-step="8" style="display:none">
+          <h2>Método Preventivo</h2>
+          <div class="form-group required">
+            <label>Método preventivo atual</label>
+            <select id="metodo_preventivo">
+              <option value="">Selecione...</option>
+              <option value="DIU">DIU</option>
+              <option value="Implant">Implante</option>
+              <option value="Injetável">Injetável</option>
+              <option value="Preservativo">Preservativo</option>
+              <option value="Laqueadura">Laqueadura</option>
+              <option value="Vasectomia">Vasectomia</option>
+              <option value="Tabelinha">Tabelinha</option>
+              <option value="Nenhum">Nenhum</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+          <div class="conditional-field" id="cond_metodo">
+            <div class="form-group">
+              <label>Especifique</label>
+              <input type="text" id="metodo_preventivo_outros" placeholder="Outro método...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 9: Datas -->
+        <div class="step" data-step="9" style="display:none">
+          <h2>Datas da Gestação</h2>
+          <div class="form-group required">
+            <label>Data da Última Menstruação (DUM)</label>
+            <input type="date" id="dum">
+          </div>
+          <div class="form-group required">
+            <label>Data Provável do Parto (DPP)</label>
+            <input type="date" id="dpp">
+          </div>
+        </div>
+
+        <!-- Step 10: KIT -->
+        <div class="step" data-step="10" style="display:none">
+          <h2>KIT</h2>
+          <div class="form-group required">
+            <label>Ganhou o KIT?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'ganhou_kit', true)">
+                <input type="radio" name="ganhou_kit" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'ganhou_kit', false)">
+                <input type="radio" name="ganhou_kit" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_kit">
+            <div class="form-group">
+              <label>Tipo de KIT (selecione pelo menos um)</label>
+              <div class="checkbox-group">
+                <label class="checkbox-option" onclick="toggleCheck(this)">
+                  <input type="checkbox" id="kit_mp"> MP (Mae Piraense)
+                </label>
+                <label class="checkbox-option" onclick="toggleCheck(this)">
+                  <input type="checkbox" id="kit_fm"> FM (Filhos de Minas)
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 11: Agendamento -->
+        <div class="step" data-step="11" style="display:none">
+          <h2>Próxima Avaliação</h2>
+          <div class="form-group required">
+            <label>Deseja agendar a próxima avaliação?</label>
+            <div class="radio-group">
+              <label class="radio-option" onclick="selectRadio(this, 'agendar_avaliacao', true)">
+                <input type="radio" name="agendar_avaliacao" value="true"> Sim
+              </label>
+              <label class="radio-option" onclick="selectRadio(this, 'agendar_avaliacao', false)">
+                <input type="radio" name="agendar_avaliacao" value="false"> Não
+              </label>
+            </div>
+          </div>
+          <div class="conditional-field" id="cond_agendamento">
+            <div class="form-group">
+              <label>Quando marcar para a próxima avaliação?</label>
+              <input type="date" id="proxima_avaliacao">
+            </div>
+            <div class="form-group">
+              <label>Hora da próxima avaliação</label>
+              <input type="time" id="proxima_avaliacao_hora" value="08:00">
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--neutral-400); margin-top:12px">
+            <i class="fa-solid fa-info-circle"></i> Pacientes com estratificação de risco ou que já tenham ganho não permitem agendamento.
+          </p>
+        </div>
+
+        <!-- Step 12: Resumo -->
+        <div class="step" data-step="12" style="display:none">
+          <h2>Resumo do Cadastro</h2>
+          <div class="summary-grid" id="summaryGrid">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="step" data-step="13" style="display:none">
+          <div class="success-message">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Cadastro Realizado!</h2>
+            <p>Paciente cadastrada com sucesso.</p>
+            <button class="btn-primary" onclick="window.location.href='index.html'">
+              <i class="fa-solid fa-house"></i> Voltar ao Dashboard
+            </button>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button class="btn-primary btn-back" id="btnBack" onclick="prevStep()" style="display:none">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+          <button class="btn-next" id="btnNext" onclick="nextStep()">
+            Próximo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

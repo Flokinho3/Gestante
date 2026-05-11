@@ -1,0 +1,32 @@
+/* 
+   Variáveis de Layout Global - GestanteSaúde
+   Este arquivo define os limites de espaço para todas as páginas do sistema.
+*/
+
+:root {
+    /* Largura máxima permitida para o conteúdo centralizado */
+    --layout-max-width: 1100px;
+    
+    /* Espaçamento interno padrão das páginas */
+    --layout-padding: 28px;
+    
+    /* Espaçamento para dispositivos móveis ou áreas reduzidas */
+    --layout-padding-sm: 16px;
+    
+    /* Distância entre elementos do grid */
+    --layout-gap: 20px;
+}
+
+/* Classe utilitária para garantir que o conteúdo respeite os limites */
+.container-limit {
+    max-width: var(--layout-max-width);
+    margin: 0 auto;
+    padding: var(--layout-padding);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Ajuste para quando estiver dentro do iframe (embed-mode) */
+body.embed-mode .container-limit {
+    padding: var(--layout-padding-sm);
+}

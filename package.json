@@ -5,17 +5,11 @@
   "main": "electron/main.js",
   "private": true,
   "scripts": {
-    "dev": "bash scripts/dev.sh",
-    "dev:frontend": "cd frontend && npm run dev",
-    "dev:backend": "uvicorn backend.main:app --reload --port 8000",
-    "dev:electron": "NODE_ENV=development npx electron electron/main.js --no-sandbox",
-    "build:frontend": "cd frontend && npm run build",
-    "build:electron": "npx electron-builder --projectDir . --config electron/builder.json",
-    "build": "npm run build:frontend && npm run build:electron",
-    "preview": "cd frontend && npm run preview"
+    "dev": "NODE_ENV=development electron electron/main.js --dev --no-sandbox",
+    "start": "electron electron/main.js --no-sandbox",
+    "start:backend": "node backend/main.js"
   },
   "devDependencies": {
-    "electron": "^42.0.0",
-    "electron-builder": "^26.8.1"
+    "electron": "^42.0.0"
   }
 }

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="layout.css">
 
 <style>
   :root {
@@ -303,6 +304,20 @@
   }
 
   .canvas.active { display: block; }
+
+  .canvas.embedded-canvas {
+    padding: 16px;
+    overflow: hidden;
+  }
+
+  .embedded-canvas-frame {
+    width: 100%;
+    height: 100%;
+    min-height: calc(100vh - var(--header-h) - 32px);
+    border: 1px solid var(--rose-100);
+    border-radius: var(--radius-lg);
+    background: #fff;
+  }
 
   /* ── CARDS ───────────────────────────────────── */
   .card {
@@ -863,7 +878,7 @@
         <div class="nav-icon"><i class="fa-solid fa-house-chimney"></i></div>
         Dashboard
       </button>
-      <button class="nav-item" onclick="window.location.href='nova-paciente.html'">
+      <button class="nav-item" onclick="navigate('nova-paciente', this)">
         <div class="nav-icon"><i class="fa-solid fa-user-plus"></i></div>
         Nova Paciente
       </button>
@@ -919,616 +934,37 @@
 
 <!-- ═══ MAIN ═══════════════════════════════════════════════ -->
 <div class="main">
-
-  <!-- TOPBAR -->
   <header class="topbar">
     <div class="topbar-title" id="topbar-title">Dashboard <span>clínico</span></div>
-    <div class="search-wrap">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input id="global-search" class="search-input" type="text" placeholder="Buscar paciente, exame…">
-    </div>
     <div class="topbar-actions">
       <button class="topbar-btn">
         <i class="fa-regular fa-bell"></i>
         <div class="notif-dot"></div>
       </button>
       <button class="topbar-btn"><i class="fa-regular fa-circle-question"></i></button>
-      <button class="btn-primary" onclick="window.location.href='nova-paciente.html'">
+      <button class="btn-primary" onclick="navigate('nova-paciente')">
         <i class="fa-solid fa-plus"></i> Nova Paciente
       </button>
     </div>
   </header>
 
-  <!-- ═══ CANVAS: DASHBOARD ═══ -->
-  <div class="canvas active" id="canvas-dashboard">
-    <div class="page-header">
-      <h1>Visão Geral <em>de hoje</em></h1>
-      <span style="font-size:12px; color:var(--neutral-400)">Quarta-feira, 7 de maio de 2025</span>
-    </div>
-
-    <!-- Stats -->
-    <div class="grid-4 mb-24">
-      <div class="stat-card rose">
-        <div class="stat-icon rose"><i class="fa-solid fa-heart"></i></div>
-        <div class="stat-value">34</div>
-        <div class="stat-label">Gestantes ativas</div>
-        <div class="stat-delta up"><i class="fa-solid fa-arrow-trend-up"></i> +2 este mês</div>
-      </div>
-      <div class="stat-card blue">
-        <div class="stat-icon blue"><i class="fa-regular fa-calendar-check"></i></div>
-        <div class="stat-value">7</div>
-        <div class="stat-label">Consultas hoje</div>
-        <div class="stat-delta up"><i class="fa-solid fa-circle-check"></i> 3 confirmadas</div>
-      </div>
-      <div class="stat-card lavender">
-        <div class="stat-icon lavender"><i class="fa-solid fa-triangle-exclamation"></i></div>
-        <div class="stat-value">3</div>
-        <div class="stat-label">Alertas críticos</div>
-        <div class="stat-delta warn"><i class="fa-solid fa-arrow-up"></i> Atenção imediata</div>
-      </div>
-      <div class="stat-card mint">
-        <div class="stat-icon mint"><i class="fa-solid fa-flask-vial"></i></div>
-        <div class="stat-value">11</div>
-        <div class="stat-label">Exames pendentes</div>
-        <div class="stat-delta up"><i class="fa-solid fa-clock"></i> 4 com resultado</div>
-      </div>
-    </div>
-
-    <div class="grid-2 mb-18">
-      <!-- Próximas consultas -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Próximas Consultas</div>
-          <span class="card-action" onclick="navigate('agenda')">Ver agenda →</span>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">08:00</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body">
-            <div class="consult-name">Fernanda Alves</div>
-            <div class="consult-type">Pré-natal 2º trimestre · IG 24s</div>
-          </div>
-          <div class="consult-status conf">Confirmada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">09:30</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body">
-            <div class="consult-name">Isabela Corrêa</div>
-            <div class="consult-type">Retorno · Pressão elevada</div>
-          </div>
-          <div class="consult-status pend">Pendente</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">11:00</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body">
-            <div class="consult-name">Carla Pinheiro</div>
-            <div class="consult-type">Ultrassom morfológico · IG 20s</div>
-          </div>
-          <div class="consult-status conf">Confirmada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">14:00</div><div class="period">PM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body">
-            <div class="consult-name">Ana Lima</div>
-            <div class="consult-type">1ª Consulta pré-natal</div>
-          </div>
-          <div class="consult-status pend">Aguardando</div>
-        </div>
-      </div>
-
-      <!-- Alertas rápidos -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Alertas Clínicos</div>
-          <span class="card-action" onclick="navigate('alertas')">Ver todos →</span>
-        </div>
-        <div class="alert-item danger">
-          <div class="alert-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-          <div class="alert-text">
-            <strong>Mariana Souza — PA 160/105 mmHg</strong>
-            <span>Registrado ontem 18h42 · Risco de pré-eclâmpsia</span>
-          </div>
-        </div>
-        <div class="alert-item danger">
-          <div class="alert-icon"><i class="fa-solid fa-droplet-slash"></i></div>
-          <div class="alert-text">
-            <strong>Juliana Ramos — Glicose 198 mg/dL</strong>
-            <span>Diabetes gestacional sem controle · Consultar urgente</span>
-          </div>
-        </div>
-        <div class="alert-item warning">
-          <div class="alert-icon"><i class="fa-solid fa-weight-scale"></i></div>
-          <div class="alert-text">
-            <strong>Patrícia Melo — Ganho ponderal acelerado</strong>
-            <span>+3,2 kg em 2 semanas · Monitorar dieta</span>
-          </div>
-        </div>
-        <div class="alert-item info">
-          <div class="alert-icon"><i class="fa-solid fa-flask-vial"></i></div>
-          <div class="alert-text">
-            <strong>4 resultados de exames disponíveis</strong>
-            <span>Hemograma, glicemia de jejum, urina e TSH</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Distribuição por trimestre -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">Distribuição por Trimestre</div>
-        <span style="font-size:12px; color:var(--neutral-400)">Total: 34 gestantes ativas</span>
-      </div>
-      <div style="display:flex; gap:24px; align-items:center">
-        <div style="flex:1;">
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--neutral-500); margin-bottom:6px">
-            <span>1º Trimestre (≤ 12s)</span><strong style="color:var(--blue-500)">8</strong>
-          </div>
-          <div style="height:8px; background:var(--neutral-100); border-radius:99px; overflow:hidden; margin-bottom:12px">
-            <div style="width:23.5%; height:100%; background:linear-gradient(90deg,var(--blue-300),var(--blue-200)); border-radius:99px;"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--neutral-500); margin-bottom:6px">
-            <span>2º Trimestre (13–27s)</span><strong style="color:var(--rose-500)">18</strong>
-          </div>
-          <div style="height:8px; background:var(--neutral-100); border-radius:99px; overflow:hidden; margin-bottom:12px">
-            <div style="width:52.9%; height:100%; background:linear-gradient(90deg,var(--rose-300),var(--rose-200)); border-radius:99px;"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--neutral-500); margin-bottom:6px">
-            <span>3º Trimestre (≥ 28s)</span><strong style="color:#7c5cbf">8</strong>
-          </div>
-          <div style="height:8px; background:var(--neutral-100); border-radius:99px; overflow:hidden">
-            <div style="width:23.5%; height:100%; background:linear-gradient(90deg,#c4b5fd,#a78bfa); border-radius:99px;"></div>
-          </div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:8px; min-width:120px">
-          <div style="background:var(--blue-50); border-radius:var(--radius-md); padding:10px 14px; text-align:center">
-            <div style="font-family:var(--font-display); font-size:22px; font-weight:500; color:var(--blue-500)">8</div>
-            <div style="font-size:10px; color:var(--blue-400); text-transform:uppercase; letter-spacing:.05em">1º tri</div>
-          </div>
-          <div style="background:var(--rose-50); border-radius:var(--radius-md); padding:10px 14px; text-align:center">
-            <div style="font-family:var(--font-display); font-size:22px; font-weight:500; color:var(--rose-500)">18</div>
-            <div style="font-size:10px; color:var(--rose-400); text-transform:uppercase; letter-spacing:.05em">2º tri</div>
-          </div>
-          <div style="background:#f0edff; border-radius:var(--radius-md); padding:10px 14px; text-align:center">
-            <div style="font-family:var(--font-display); font-size:22px; font-weight:500; color:#7c5cbf">8</div>
-            <div style="font-size:10px; color:#9875d4; text-transform:uppercase; letter-spacing:.05em">3º tri</div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="canvas embedded-canvas active" id="canvas-runtime">
+    <iframe
+      id="page-frame"
+      class="embedded-canvas-frame"
+      src="pages/dashboard/index.html"
+      title="Canvas dinâmico"
+      loading="lazy"
+    ></iframe>
   </div>
+</div>
 
-  <!-- ═══ CANVAS: PACIENTES ═══ -->
-  <div class="canvas" id="canvas-pacientes">
-    <div class="page-header">
-      <h1>Pacientes <em>ativas</em></h1>
-      <button class="btn-primary"><i class="fa-solid fa-plus"></i> Cadastrar</button>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title"><span id="pacientes-count">0</span> gestantes em acompanhamento</div>
-        <div style="display:flex;gap:8px">
-          <select style="font-size:12px; border:1px solid var(--neutral-200); border-radius:var(--radius-sm); padding:4px 10px; color:var(--neutral-500); background:#fff; outline:none;">
-            <option>Todos os trimestres</option>
-            <option>1º Trimestre</option>
-            <option>2º Trimestre</option>
-            <option>3º Trimestre</option>
-          </select>
-          <select style="font-size:12px; border:1px solid var(--neutral-200); border-radius:var(--radius-sm); padding:4px 10px; color:var(--neutral-500); background:#fff; outline:none;">
-            <option>Todos os riscos</option>
-            <option>Risco habitual</option>
-            <option>Risco intermediário</option>
-            <option>Alto risco</option>
-          </select>
-        </div>
-      </div>
-      <div id="pacientes-list">
-        <div style="padding:40px; text-align:center; color:var(--neutral-400)">
-          <i class="fa-solid fa-spinner fa-spin"></i> Carregando pacientes...
-        </div>
-      </div>
-      <div id="pacientes-pagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:12px; color:var(--neutral-500);"></div>
-    </div>
-    <div style="margin-top:12px; display:flex; gap:10px; font-size:11.5px; color:var(--neutral-500); align-items:center">
-      <div style="display:flex; align-items:center; gap:4px"><div class="risk-dot low"></div> Risco habitual</div>
-      <div style="display:flex; align-items:center; gap:4px"><div class="risk-dot mid"></div> Risco intermediário</div>
-      <div style="display:flex; align-items:center; gap:4px"><div class="risk-dot high"></div> Alto risco</div>
-    </div>
-  </div>
-
-  <!-- ═══ CANVAS: AGENDA ═══ -->
-  <div class="canvas" id="canvas-agenda">
-    <div class="page-header">
-      <h1>Agenda <em>semanal</em></h1>
-      <button class="btn-primary"><i class="fa-solid fa-plus"></i> Novo Agendamento</button>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Quarta, 7 de maio</div>
-          <span class="card-action">7 consultas</span>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">08:00</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Fernanda Alves</div><div class="consult-type">Pré-natal · 2º tri</div></div>
-          <div class="consult-status conf">Confirmada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">09:30</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Isabela Corrêa</div><div class="consult-type">Retorno · PA elevada</div></div>
-          <div class="consult-status pend">Pendente</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">11:00</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Carla Pinheiro</div><div class="consult-type">Ultrassom morfológico</div></div>
-          <div class="consult-status conf">Confirmada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">14:00</div><div class="period">PM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Ana Lima</div><div class="consult-type">1ª Consulta pré-natal</div></div>
-          <div class="consult-status pend">Aguardando</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">15:30</div><div class="period">PM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Mariana Souza</div><div class="consult-type">Monitoramento PA</div></div>
-          <div class="consult-status done">Realizada</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Quinta, 8 de maio</div>
-          <span class="card-action">5 consultas</span>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">08:30</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Juliana Ramos</div><div class="consult-type">Controle glicêmico</div></div>
-          <div class="consult-status conf">Confirmada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">10:00</div><div class="period">AM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Patrícia Melo</div><div class="consult-type">Nutrição · Ganho ponderal</div></div>
-          <div class="consult-status conf">Confirmada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">14:30</div><div class="period">PM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Tatiane Rodrigues</div><div class="consult-type">Pré-natal · 1º tri</div></div>
-          <div class="consult-status pend">Pendente</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour">16:00</div><div class="period">PM</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Renata Gomes</div><div class="consult-type">Retorno ultrassom</div></div>
-          <div class="consult-status pend">Aguardando</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ CANVAS: ALERTAS ═══ -->
-  <div class="canvas" id="canvas-alertas">
-    <div class="page-header">
-      <h1>Alertas <em>clínicos</em></h1>
-      <span style="font-size:12px; color:var(--neutral-400)">3 críticos · 2 moderados · 4 informativos</span>
-    </div>
-    <div class="card mb-18">
-      <div class="card-title" style="margin-bottom:14px; color:var(--rose-600)"><i class="fa-solid fa-circle-exclamation" style="margin-right:6px"></i>Críticos — ação imediata</div>
-      <div class="alert-item danger">
-        <div class="alert-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-        <div class="alert-text" style="flex:1">
-          <strong>Mariana Souza Ferreira — Pressão Arterial 160/105 mmHg</strong>
-          <span>IG: 34s6d · Registrado em 06/05 às 18:42 · Suspeita de pré-eclâmpsia severa</span>
-        </div>
-        <button class="btn-primary" style="font-size:12px; height:30px; padding:0 12px; flex-shrink:0">Contatar</button>
-      </div>
-      <div class="alert-item danger">
-        <div class="alert-icon"><i class="fa-solid fa-droplet-slash"></i></div>
-        <div class="alert-text" style="flex:1">
-          <strong>Juliana Ramos Costa — Glicose pós-prandial 198 mg/dL</strong>
-          <span>IG: 30s3d · DM gestacional sem controle · Ajuste de dieta/insulina necessário</span>
-        </div>
-        <button class="btn-primary" style="font-size:12px; height:30px; padding:0 12px; flex-shrink:0">Ver exame</button>
-      </div>
-      <div class="alert-item danger">
-        <div class="alert-icon"><i class="fa-solid fa-baby"></i></div>
-        <div class="alert-text" style="flex:1">
-          <strong>Isabela Corrêa Mendes — BCF abaixo do esperado</strong>
-          <span>IG: 26s1d · Cardiotocografia alterada · Consulta urgente recomendada</span>
-        </div>
-        <button class="btn-primary" style="font-size:12px; height:30px; padding:0 12px; flex-shrink:0">Agendar CTG</button>
-      </div>
-    </div>
-    <div class="card mb-18">
-      <div class="card-title" style="margin-bottom:14px; color:#c07010"><i class="fa-solid fa-triangle-exclamation" style="margin-right:6px"></i>Moderados — monitorar</div>
-      <div class="alert-item warning">
-        <div class="alert-icon"><i class="fa-solid fa-weight-scale"></i></div>
-        <div class="alert-text">
-          <strong>Patrícia Melo Barbosa — Ganho ponderal acelerado</strong>
-          <span>IG: 22s0d · +3,2 kg em 2 semanas · Orientação nutricional recomendada</span>
-        </div>
-      </div>
-      <div class="alert-item warning">
-        <div class="alert-icon"><i class="fa-solid fa-vials"></i></div>
-        <div class="alert-text">
-          <strong>Fernanda Alves Silva — Hemoglobina 10,2 g/dL</strong>
-          <span>IG: 24s4d · Anemia leve · Suplementação de ferro recomendada</span>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title" style="margin-bottom:14px; color:var(--blue-500)"><i class="fa-solid fa-circle-info" style="margin-right:6px"></i>Informativos</div>
-      <div class="alert-item info">
-        <div class="alert-icon"><i class="fa-solid fa-flask-vial"></i></div>
-        <div class="alert-text">
-          <strong>4 resultados de exames disponíveis para revisão</strong>
-          <span>Hemograma F.A · Glicemia J.R · Urina C.P · TSH M.S</span>
-        </div>
-      </div>
-      <div class="alert-item info">
-        <div class="alert-icon"><i class="fa-regular fa-calendar"></i></div>
-        <div class="alert-text">
-          <strong>Carla Pinheiro — Morfológico 2º tri pendente confirmação</strong>
-          <span>Agendado para 07/05 às 11:00</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ CANVAS: EXAMES ═══ -->
-  <div class="canvas" id="canvas-exames">
-    <div class="page-header">
-      <h1>Exames <em>laboratoriais</em></h1>
-      <button class="btn-primary"><i class="fa-solid fa-plus"></i> Solicitar Exame</button>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Aguardando resultado</div>
-          <span style="font-size:12px; background:var(--rose-100); color:var(--rose-500); padding:3px 10px; border-radius:99px; font-weight:600">7 exames</span>
-        </div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-vials"></i></div><div class="exam-info"><div class="exam-name">Hemograma completo</div><div class="exam-patient">Isabela Corrêa · Coletado 05/05</div></div><span class="exam-status coletado">Coletado</span></div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-droplet"></i></div><div class="exam-info"><div class="exam-name">Glicemia de jejum</div><div class="exam-patient">Juliana Ramos · Coletado 05/05</div></div><span class="exam-status coletado">Coletado</span></div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-flask"></i></div><div class="exam-info"><div class="exam-name">Urina tipo I + urocultura</div><div class="exam-patient">Mariana Souza · Coletado 04/05</div></div><span class="exam-status coletado">Coletado</span></div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-vials"></i></div><div class="exam-info"><div class="exam-name">Proteinúria 24h</div><div class="exam-patient">Mariana Souza · Aguardando coleta</div></div><span class="exam-status pendente">Pendente</span></div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-droplet"></i></div><div class="exam-info"><div class="exam-name">TOTG 75g (2h)</div><div class="exam-patient">Patrícia Melo · Agendado 10/05</div></div><span class="exam-status pendente">Pendente</span></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Resultados disponíveis</div>
-          <span style="font-size:12px; background:var(--blue-100); color:var(--blue-500); padding:3px 10px; border-radius:99px; font-weight:600">4 resultados</span>
-        </div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-vials"></i></div><div class="exam-info"><div class="exam-name">Hemograma completo</div><div class="exam-patient">Fernanda Alves · Hb 10,2 · Atenção</div></div><span class="exam-status resultado">Resultado</span></div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-droplet"></i></div><div class="exam-info"><div class="exam-name">Glicemia de jejum</div><div class="exam-patient">Juliana Ramos · 104 mg/dL</div></div><span class="exam-status resultado">Resultado</span></div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-flask"></i></div><div class="exam-info"><div class="exam-name">Urina tipo I</div><div class="exam-patient">Carla Pinheiro · Normal</div></div><span class="exam-status resultado">Resultado</span></div>
-        <div class="exam-row"><div class="exam-icon"><i class="fa-solid fa-vials"></i></div><div class="exam-info"><div class="exam-name">TSH ultrassensível</div><div class="exam-patient">Mariana Souza · 2,4 mUI/L</div></div><span class="exam-status resultado">Resultado</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ CANVAS: PRONTUÁRIO ═══ -->
-  <div class="canvas" id="canvas-perfil">
-    <div class="page-header">
-      <h1>Prontuário <em>clínico</em></h1>
-      <button class="btn-primary"><i class="fa-solid fa-pen"></i> Editar</button>
-    </div>
-
-    <div class="profile-hero">
-      <div class="profile-avatar">IC</div>
-      <div class="profile-meta">
-        <h2>Isabela Corrêa Mendes</h2>
-        <p>32 anos · Primigesta · Grupo sanguíneo A+ · CPN: 127.845</p>
-        <div class="profile-tags">
-          <span class="tag rose">Alto risco</span>
-          <span class="tag blue">IG 26s1d</span>
-          <span class="tag purple">BCF alterado</span>
-          <span class="tag mint">2º trimestre</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="info-grid mb-18">
-      <div class="info-cell">
-        <div class="info-cell-label">Idade Gestacional</div>
-        <div class="info-cell-value">26<span class="info-cell-unit">s 1d</span></div>
-        <div style="margin-top:8px">
-          <div class="ig-track"><div class="ig-fill" style="width:65%"></div></div>
-          <div class="ig-markers"><span>0s</span><span>14s</span><span>28s</span><span>40s</span></div>
-        </div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">DPP Estimada</div>
-        <div class="info-cell-value" style="font-size:18px">14/08<span class="info-cell-unit"> /2025</span></div>
-        <div style="font-size:11.5px; color:var(--neutral-400); margin-top:4px">Restam ~98 dias</div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">Último BCF</div>
-        <div class="info-cell-value">128<span class="info-cell-unit"> bpm</span></div>
-        <div style="font-size:11.5px; color:var(--rose-400); margin-top:4px">⚠ Abaixo do esperado</div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">PA Recente</div>
-        <div class="info-cell-value" style="font-size:18px">118<span class="info-cell-unit">/76</span></div>
-        <div style="font-size:11.5px; color:#1e9e75; margin-top:4px">✓ Normal</div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">Peso Atual</div>
-        <div class="info-cell-value">67,4<span class="info-cell-unit"> kg</span></div>
-        <div style="font-size:11.5px; color:var(--neutral-400); margin-top:4px">+8,2 kg na gestação</div>
-      </div>
-      <div class="info-cell">
-        <div class="info-cell-label">Altura Uterina</div>
-        <div class="info-cell-value">24<span class="info-cell-unit"> cm</span></div>
-        <div style="font-size:11.5px; color:var(--neutral-400); margin-top:4px">Compatível com IG</div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title" style="margin-bottom:12px">Histórico de Consultas</div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour" style="font-size:13px">28/04</div><div class="period">2025</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Pré-natal rotina</div><div class="consult-type">PA 118/76 · BCF 128 · AU 24cm</div></div>
-          <div class="consult-status done">Realizada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour" style="font-size:13px">14/04</div><div class="period">2025</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Retorno urgência</div><div class="consult-type">Dor abdominal leve · sem intercorrências</div></div>
-          <div class="consult-status done">Realizada</div>
-        </div>
-        <div class="consult-item">
-          <div class="consult-time"><div class="hour" style="font-size:13px">31/03</div><div class="period">2025</div></div>
-          <div class="consult-divider"></div>
-          <div class="consult-body"><div class="consult-name">Pré-natal rotina</div><div class="consult-type">Morfológico solicitado · Exames normais</div></div>
-          <div class="consult-status done">Realizada</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title" style="margin-bottom:12px">Antecedentes &amp; Observações</div>
-        <div style="display:flex; flex-direction:column; gap:10px; font-size:13px">
-          <div style="padding:10px 12px; background:var(--rose-50); border-radius:var(--radius-md)">
-            <div style="font-weight:500; color:var(--neutral-700); margin-bottom:3px">Antecedentes pessoais</div>
-            <div style="color:var(--neutral-500)">Hipertensão gestacional anterior (2022). Sem diabetes. Tireoide sem alterações.</div>
-          </div>
-          <div style="padding:10px 12px; background:var(--blue-50); border-radius:var(--radius-md)">
-            <div style="font-weight:500; color:var(--neutral-700); margin-bottom:3px">Alergias</div>
-            <div style="color:var(--neutral-500)">Penicilina (alergia documentada). Sem outras alergias conhecidas.</div>
-          </div>
-          <div style="padding:10px 12px; background:#f0edff; border-radius:var(--radius-md)">
-            <div style="font-weight:500; color:var(--neutral-700); margin-bottom:3px">Medicações em uso</div>
-            <div style="color:var(--neutral-500)">Ácido fólico 5mg/dia · Sulfato ferroso 40mg/dia · Vitamina D 1000UI</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ CANVAS: RELATÓRIOS ═══ -->
-  <div class="canvas" id="canvas-relatorios">
-    <div class="page-header">
-      <h1>Relatórios <em>clínicos</em></h1>
-      <button class="btn-primary"><i class="fa-solid fa-download"></i> Exportar PDF</button>
-    </div>
-    <div class="grid-3 mb-18">
-      <div class="card" style="cursor:pointer; transition:box-shadow .2s" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'">
-        <div style="width:40px; height:40px; background:var(--rose-100); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--rose-500); margin-bottom:12px"><i class="fa-solid fa-chart-line"></i></div>
-        <div class="card-title">Indicadores gerais</div>
-        <div style="font-size:12px; color:var(--neutral-400); margin-top:4px">Visão consolidada do mês</div>
-      </div>
-      <div class="card" style="cursor:pointer; transition:box-shadow .2s" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'">
-        <div style="width:40px; height:40px; background:var(--blue-100); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--blue-500); margin-bottom:12px"><i class="fa-solid fa-triangle-exclamation"></i></div>
-        <div class="card-title">Pacientes de alto risco</div>
-        <div style="font-size:12px; color:var(--neutral-400); margin-top:4px">Lista priorizada de atenção</div>
-      </div>
-      <div class="card" style="cursor:pointer; transition:box-shadow .2s" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'">
-        <div style="width:40px; height:40px; background:#ede8fb; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:18px; color:#7c5cbf; margin-bottom:12px"><i class="fa-solid fa-baby"></i></div>
-        <div class="card-title">Partos previstos</div>
-        <div style="font-size:12px; color:var(--neutral-400); margin-top:4px">Próximos 30–60 dias</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">Consultas por semana — Maio 2025</div>
-      </div>
-      <div style="display:flex; align-items:flex-end; gap:8px; height:120px; padding:0 4px">
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px">
-          <div style="flex:1; width:100%; background:linear-gradient(180deg,var(--rose-300),var(--blue-200)); border-radius:4px 4px 0 0; min-height:8px; opacity:.75" data-h="75"></div>
-          <div style="font-size:10px; color:var(--neutral-400)">S1</div>
-        </div>
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px">
-          <div style="flex:1; width:100%; background:linear-gradient(180deg,var(--rose-300),var(--blue-200)); border-radius:4px 4px 0 0; min-height:8px; opacity:.75" data-h="90"></div>
-          <div style="font-size:10px; color:var(--neutral-400)">S2</div>
-        </div>
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px">
-          <div style="flex:1; width:100%; background:linear-gradient(180deg,var(--rose-400),var(--blue-300)); border-radius:4px 4px 0 0; min-height:8px; opacity:1" data-h="100"></div>
-          <div style="font-size:10px; color:var(--rose-500); font-weight:600">S3*</div>
-        </div>
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px">
-          <div style="flex:1; width:100%; background:linear-gradient(180deg,var(--rose-300),var(--blue-200)); border-radius:4px 4px 0 0; min-height:8px; opacity:.4" data-h="30"></div>
-          <div style="font-size:10px; color:var(--neutral-400)">S4</div>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--neutral-400); margin-top:8px; padding:0 4px">
-        <span>29 abr – 4 mai: 12 consultas</span>
-        <span>5–11 mai: 14 consultas</span>
-        <span style="color:var(--rose-500); font-weight:500">12–18 mai: 16 prev.</span>
-        <span>19–25 mai: 5 (parcial)</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ CANVAS: CONFIGURAÇÕES ═══ -->
-  <div class="canvas" id="canvas-configuracoes">
-    <div class="page-header">
-      <h1>Configurações <em>do sistema</em></h1>
-    </div>
-
-    <div class="settings-section">
-      <h3><i class="fa-solid fa-bell" style="margin-right:8px; color:var(--rose-400)"></i>Notificações e alertas</h3>
-      <div class="setting-row">
-        <div><div class="setting-label">Alertas de pressão arterial elevada</div><div class="setting-sub">Notificar quando PA ≥ 140/90 mmHg</div></div>
-        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-label">Alertas de glicemia</div><div class="setting-sub">Notificar valores fora da faixa alvo</div></div>
-        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-label">Resultado de exames disponível</div><div class="setting-sub">Email e push ao receber laudos</div></div>
-        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-label">Lembrete de consultas</div><div class="setting-sub">Notificar 1h antes de cada atendimento</div></div>
-        <div class="toggle" onclick="this.classList.toggle('on')"></div>
-      </div>
-    </div>
-
-    <div class="settings-section">
-      <h3><i class="fa-solid fa-user-doctor" style="margin-right:8px; color:var(--blue-400)"></i>Perfil profissional</h3>
-      <div class="setting-row">
-        <div><div class="setting-label">Nome</div><div class="setting-sub">Dra. Sara Monteiro</div></div>
-        <span style="font-size:12px; color:var(--blue-400); cursor:pointer; font-weight:500">Editar</span>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-label">CRM</div><div class="setting-sub">54.821 / MG</div></div>
-        <span style="font-size:12px; color:var(--blue-400); cursor:pointer; font-weight:500">Editar</span>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-label">Especialidade</div><div class="setting-sub">Obstetrícia e Ginecologia</div></div>
-        <span style="font-size:12px; color:var(--blue-400); cursor:pointer; font-weight:500">Editar</span>
-      </div>
-    </div>
-
-    <div class="settings-section">
-      <h3><i class="fa-solid fa-shield-halved" style="margin-right:8px; color:#7c5cbf"></i>Segurança e acesso</h3>
-      <div class="setting-row">
-        <div><div class="setting-label">Autenticação em dois fatores</div><div class="setting-sub">Ativa via aplicativo autenticador</div></div>
-        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-label">Sessão automática</div><div class="setting-sub">Encerrar após 30 min inativo</div></div>
-        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /main -->
 
 <script>
 const titleMap = {
   dashboard: 'Dashboard <span>clínico</span>',
-  pacientes: 'Pacientes <span>ativas</span>',
+  'nova-paciente': 'Nova <span>paciente</span>',
+  pacientes: 'Pacientes <span>cadastradas</span>',
   agenda: 'Agenda <span>semanal</span>',
   alertas: 'Alertas <span>clínicos</span>',
   exames: 'Exames <span>laboratoriais</span>',
@@ -1537,164 +973,19 @@ const titleMap = {
   configuracoes: 'Configurações <span>do sistema</span>',
 };
 
-function getInitials(name) {
-  return name.split(' ').filter((_, i) => i < 2).map(w => w[0]).join('').toUpperCase();
-}
-
-function riscoClass(risco) {
-  if (!risco) return 'low';
-  const r = risco.toLowerCase();
-  if (r === 'alto') return 'high';
-  if (r === 'médio' || r === 'medio' || r === 'intermediario') return 'mid';
-  return 'low';
-}
-
-function riscoTitle(risco) {
-  if (!risco) return 'Risco habitual';
-  const r = risco.toLowerCase();
-  if (r === 'alto') return 'Alto risco';
-  if (r === 'médio' || r === 'medio' || r === 'intermediario') return 'Risco intermediário';
-  return 'Risco habitual';
-}
-
-function avatarGradient(name) {
-  const grads = [
-    'linear-gradient(135deg,#fda4af,#93c5fd)',
-    'linear-gradient(135deg,#f9a8d4,#a5b4fc)',
-    'linear-gradient(135deg,#6ee7b7,#93c5fd)',
-    'linear-gradient(135deg,#fca5a5,#fde68a)',
-    'linear-gradient(135deg,#c4b5fd,#93c5fd)',
-    'linear-gradient(135deg,#fbcfe8,#bfdbfe)',
-    'linear-gradient(135deg,#a7f3d0,#c4b5fd)',
-    'linear-gradient(135deg,#fda4af,#fde68a)',
-  ];
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = ((hash << 5) - hash) + name.charCodeAt(i);
-  return grads[Math.abs(hash) % grads.length];
-}
-
-function abrirPerfilPaciente(paciente) {
-  const params = new URLSearchParams({ id: paciente.id ?? '' });
-  window.location.href = `perfil-paciente.html?${params.toString()}`;
-}
-
-function abrirPerfilPacientePorId(pacienteId) {
-  const paciente = pacientesCache.find((item) => item.id === pacienteId);
-  if (!paciente) return;
-  abrirPerfilPaciente(paciente);
-}
-
-const API_BASE_URL = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
-let pacientesCache = [];
-const PACIENTES_POR_PAGINA = 5;
-let paginaPacientesAtual = 1;
-
-function renderPacientes(pacientes) {
-  const container = document.getElementById('pacientes-list');
-  const paginacaoEl = document.getElementById('pacientes-pagination');
-  const totalPacientes = pacientes.length;
-  const totalPaginas = Math.max(1, Math.ceil(totalPacientes / PACIENTES_POR_PAGINA));
-  if (paginaPacientesAtual > totalPaginas) paginaPacientesAtual = totalPaginas;
-  const inicio = (paginaPacientesAtual - 1) * PACIENTES_POR_PAGINA;
-  const fim = inicio + PACIENTES_POR_PAGINA;
-  const pacientesPagina = pacientes.slice(inicio, fim);
-
-  document.getElementById('pacientes-count').textContent = pacientes.length;
-  if (totalPacientes === 0) {
-    container.innerHTML = '<div style="padding:40px; text-align:center; color:var(--neutral-400)">Nenhuma paciente encontrada.</div>';
-    paginacaoEl.innerHTML = '';
-    return;
-  }
-
-  container.innerHTML = pacientesPagina.map(p => {
-    const sub = [p.idade ? p.idade + ' anos' : '', p.observacoes || ''].filter(Boolean).join(' · ');
-    const tc = 't' + (p.trimestre || 1);
-    return `
-      <div class="patient-row" onclick="abrirPerfilPacientePorId(${p.id})">
-        <div class="patient-avatar" style="background:${avatarGradient(p.nome)}">${getInitials(p.nome)}</div>
-        <div class="patient-info">
-          <div class="patient-name">${p.nome}</div>
-          <div class="patient-sub">${sub || 'Sem informações'}</div>
-        </div>
-        <span class="ig-badge ${tc}">IG ${p.ig_semanas || '?'}s${p.ig_dias || '0'}d</span>
-        <div class="risk-dot ${riscoClass(p.risco)}" title="${riscoTitle(p.risco)}"></div>
-      </div>
-    `;
-  }).join('');
-
-  const inicioLabel = inicio + 1;
-  const fimLabel = Math.min(fim, totalPacientes);
-  paginacaoEl.innerHTML = `
-    <span>Mostrando ${inicioLabel}-${fimLabel} de ${totalPacientes}</span>
-    <div style="display:flex; gap:8px; align-items:center">
-      <button onclick="mudarPaginaPacientes(-1)" ${paginaPacientesAtual === 1 ? 'disabled' : ''} style="height:28px; padding:0 10px; border:1px solid var(--neutral-200); border-radius:var(--radius-sm); background:#fff; color:var(--neutral-600); cursor:${paginaPacientesAtual === 1 ? 'not-allowed' : 'pointer'};">Anterior</button>
-      <span>Página ${paginaPacientesAtual}/${totalPaginas}</span>
-      <button onclick="mudarPaginaPacientes(1)" ${paginaPacientesAtual === totalPaginas ? 'disabled' : ''} style="height:28px; padding:0 10px; border:1px solid var(--neutral-200); border-radius:var(--radius-sm); background:#fff; color:var(--neutral-600); cursor:${paginaPacientesAtual === totalPaginas ? 'not-allowed' : 'pointer'};">Próxima</button>
-    </div>
-  `;
-}
-
-function filtrarPacientes(query) {
-  const termo = (query || '').trim().toLowerCase();
-  if (!termo) return pacientesCache;
-
-  if (termo.startsWith('#')) {
-    const criterio = termo.slice(1).trim();
-    if (!criterio) return pacientesCache;
-    return pacientesCache.filter((p) => {
-      const campos = [
-        p.idade,
-        p.telefone,
-        p.ig_semanas,
-        p.ig_dias,
-        p.risco,
-        p.trimestre,
-        p.data_cadastro,
-        p.observacoes,
-      ]
-        .filter((v) => v !== null && v !== undefined)
-        .join(' ')
-        .toLowerCase();
-      return campos.includes(criterio);
-    });
-  }
-
-  return pacientesCache.filter((p) => (p.nome || '').toLowerCase().includes(termo));
-}
-
-function aplicarBuscaPacientes() {
-  const isPacientesPage = document.getElementById('canvas-pacientes').classList.contains('active');
-  if (!isPacientesPage) return;
-  const query = document.getElementById('global-search')?.value || '';
-  renderPacientes(filtrarPacientes(query));
-}
-
-function mudarPaginaPacientes(delta) {
-  paginaPacientesAtual += delta;
-  if (paginaPacientesAtual < 1) paginaPacientesAtual = 1;
-  aplicarBuscaPacientes();
-}
-
-function carregarPacientes() {
-  const container = document.getElementById('pacientes-list');
-  container.innerHTML = '<div style="padding:40px; text-align:center; color:var(--neutral-400)"><i class="fa-solid fa-spinner fa-spin"></i> Carregando pacientes...</div>';
-  fetch(`${API_BASE_URL}/api/pacientes/`)
-    .then(r => r.json())
-    .then(pacientes => {
-      pacientesCache = pacientes;
-      paginaPacientesAtual = 1;
-      aplicarBuscaPacientes();
-    })
-    .catch(() => {
-      container.innerHTML = '<div style="padding:40px; text-align:center; color:var(--rose-400)">Erro ao carregar pacientes.</div>';
-    });
-}
+const pageMap = {
+  dashboard: 'pages/dashboard/index.html?embed=1',
+  'nova-paciente': 'pages/nova-paciente/index.html?embed=1',
+  pacientes: 'pages/pacientes/index.html?embed=1',
+  agenda: 'pages/agenda/index.html?embed=1',
+  alertas: 'pages/alertas/index.html?embed=1',
+  exames: 'pages/exames/index.html?embed=1',
+  perfil: 'pages/perfil/index.html?embed=1',
+  relatorios: 'pages/relatorios/index.html?embed=1',
+  configuracoes: 'pages/configuracoes/index.html?embed=1',
+};
 
 function navigate(page, btn) {
-  document.querySelectorAll('.canvas').forEach(c => c.classList.remove('active'));
-  const target = document.getElementById('canvas-' + page);
-  if (target) target.classList.add('active');
-
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   if (btn) btn.classList.add('active');
   else {
@@ -1705,15 +996,19 @@ function navigate(page, btn) {
     });
   }
 
-  if (titleMap[page]) document.getElementById('topbar-title').innerHTML = titleMap[page];
+  const topbarTitle = document.getElementById('topbar-title');
+  if (topbarTitle && titleMap[page]) {
+    topbarTitle.innerHTML = titleMap[page];
+  }
 
-  if (page === 'pacientes') carregarPacientes();
+  const frame = document.getElementById('page-frame');
+  const targetPage = pageMap[page];
+  if (frame && targetPage) {
+    frame.src = targetPage;
+  }
 }
 
-document.getElementById('global-search')?.addEventListener('input', () => {
-  paginaPacientesAtual = 1;
-  aplicarBuscaPacientes();
-});
+navigate('dashboard');
 </script>
 </body>
 </html>

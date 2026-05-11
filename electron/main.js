@@ -33,48 +33,51 @@ function isPortOpen(port, host = '127.0.0.1') {
 
 async function waitForBackend(maxTries = 30, delayMs = 300) {
   for (let i = 0; i < maxTries; i++) {
-    // eslint-disable-next-line no-await-in-loop
     if (await isPortOpen(BACKEND_PORT, BACKEND_HOST)) return true;
-    // eslint-disable-next-line no-await-in-loop
     await new Promise((r) => setTimeout(r, delayMs));
   }
   return false;
 }
 
-function resolvePythonCandidates(projectRoot) {
+function startBackend(projectRoot) {
+  const backendMain = path.join(projectRoot, 'backend', 'main.js');
+
+  // --- resolve the node binary -------------------------------------------------
+  let nodeCmd = 'node';
   if (process.platform === 'win32') {
-    return [
-      { cmd: path.join(projectRoot, '.venv', 'Scripts', 'python.exe'), args: [] },
-      { cmd: 'python', args: [] },
-      { cmd: 'py', args: ['-3'] },
-    ];
+    // try node.exe first on Windows
+    const candidates = ['node.exe', 'node'];
+    for (const c of candidates) {
+      try {
+        const which = require('child_process').execSync(`where ${c}`, { stdio: 'pipe' }).toString().trim();
+        if (which) { nodeCmd = c; break; }
+      } catch { /* not found */ }
+    }
   }
 
-  return [
-    { cmd: path.join(projectRoot, '.venv', 'bin', 'python'), args: [] },
-    { cmd: 'python3', args: [] },
-    { cmd: 'python', args: [] },
-  ];
-}
-
-async function startBackendWithCandidate(projectRoot, candidate) {
-  const backendArgs = ['-m', 'uvicorn', 'backend.main:app', '--host', BACKEND_HOST, '--port', String(BACKEND_PORT)];
-  backendProcess = spawn(candidate.cmd, [...candidate.args, ...backendArgs], {
+  backendProcess = spawn(nodeCmd, [backendMain], {
     cwd: projectRoot,
-    stdio: 'ignore',
+    stdio: ['ignore', 'pipe', 'pipe'],
     detached: false,
   });
+
   backendStartedByElectron = true;
 
-  const ready = await waitForBackend(12, 250);
-  if (ready) return true;
+  const stderrChunks = [];
+  backendProcess.stderr.on('data', (chunk) => {
+    stderrChunks.push(chunk.toString());
+  });
 
-  if (backendProcess && !backendProcess.killed) {
-    backendProcess.kill('SIGTERM');
-  }
-  backendProcess = null;
-  backendStartedByElectron = false;
-  return false;
+  backendProcess.on('error', (err) => {
+    console.error('Backend error:', err.message);
+  });
+
+  backendProcess.on('exit', (code) => {
+    if (code !== 0 && backendStartedByElectron) {
+      const stderr = stderrChunks.join('');
+      console.error(`Backend exited with code ${code}:\n${stderr}`);
+    }
+  });
 }
 
 async function ensureBackendRunning() {
@@ -82,18 +85,27 @@ async function ensureBackendRunning() {
   if (alreadyRunning) return;
 
   const projectRoot = path.join(__dirname, '..');
-  const candidates = resolvePythonCandidates(projectRoot);
+  startBackend(projectRoot);
 
-  for (const candidate of candidates) {
-    if (candidate.cmd.includes(path.sep) && !fs.existsSync(candidate.cmd)) {
-      continue;
-    }
-    // eslint-disable-next-line no-await-in-loop
-    const ok = await startBackendWithCandidate(projectRoot, candidate);
-    if (ok) return;
+  const ready = await waitForBackend(20, 250);
+  if (ready) return;
+
+  // give it one more try (some machines are slow)
+  const ready2 = await waitForBackend(10, 500);
+  if (ready2) return;
+
+  // kill the hung process
+  if (backendProcess && !backendProcess.killed) {
+    backendProcess.kill('SIGTERM');
   }
+  backendProcess = null;
+  backendStartedByElectron = false;
 
-  throw new Error('Falha ao iniciar backend. Instale Python 3 no Windows ou inclua um runtime Python no pacote.');
+  throw new Error(
+    'Falha ao iniciar backend.\n' +
+    'Verifique se o Node.js está instalado e tente novamente.\n' +
+    'Para debug: execute "node backend/main.js" manualmente no terminal.'
+  );
 }
 
 function createWindow() {
@@ -102,24 +114,35 @@ function createWindow() {
     height: 800,
     minWidth: 900,
     minHeight: 600,
+    show: false,
+    backgroundColor: '#f0f0f0',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
     },
-    show: false
   });
 
   const isDev = process.argv.includes('--dev');
 
+  mainWindow.once('ready-to-show', () => {
+    if (!mainWindow.isDestroyed()) {
+      mainWindow.show();
+    }
+  });
+
+  const appUrl = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+  mainWindow.loadURL(appUrl).catch((err) => {
+    dialog.showErrorBox(
+      'Falha ao carregar interface',
+      `Não foi possível abrir ${appUrl}.\n${err.message}`
+    );
+  });
+
   if (isDev) {
-    mainWindow.loadURL(`http://${BACKEND_HOST}:${BACKEND_PORT}`);
     mainWindow.webContents.openDevTools();
-  } else {
-    mainWindow.loadURL(`http://${BACKEND_HOST}:${BACKEND_PORT}`);
   }
 
-  mainWindow.once('ready-to-show', () => mainWindow.show());
   mainWindow.on('closed', () => { mainWindow = null; });
 }
 
@@ -130,7 +153,7 @@ app.whenReady().then(async () => {
   } catch (err) {
     dialog.showErrorBox(
       'Erro ao iniciar aplicação',
-      `${err.message}\n\nDica: no Windows, instale Python 3 e tente novamente.`
+      err.message
     );
     app.quit();
   }
