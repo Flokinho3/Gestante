@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil da Unidade — GestanteSaúde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="main.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-actions">
+      <button class="btn" onclick="window.location.href='../clinicas/index.html'">
+        <i class="fa-solid fa-arrow-left"></i> Voltar para unidades
+      </button>
+    </div>
+    
+    <div class="card">
+      <div class="hero">
+        <div class="avatar" id="clinica-avatar">--</div>
+        <div>
+          <h1 id="clinica-nome">Unidade de Saúde</h1>
+          <p id="clinica-sub">Informações da unidade</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field"><div class="field-label">Tipo</div><div class="field-value" id="v-tipo">-</div></div>
+        <div class="field"><div class="field-label">Telefone</div><div class="field-value" id="v-telefone">-</div></div>
+        <div class="field"><div class="field-label">E-mail</div><div class="field-value" id="v-email">-</div></div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <div class="field-label">Endereço</div>
+          <div class="field-value" id="v-endereco">-</div>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <div class="field-label">Responsável</div>
+          <div class="field-value" id="v-responsavel">-</div>
+        </div>
+      </div>
+
+      <div class="section-title">Pacientes vinculadas</div>
+      <div id="pacientes-list" class="pacientes-list">
+        <div style="padding:20px; text-align:center; color:var(--neutral-400)">
+          <i class="fa-solid fa-spinner fa-spin"></i> Carregando pacientes...
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

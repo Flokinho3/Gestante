@@ -219,8 +219,79 @@ document.getElementById('quantidade_filhos').addEventListener('input', function(
   document.getElementById('cond_filhos').classList.toggle('show', parseInt(this.value) > 0);
 });
 
+async function carregarUnidadesSaude() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/unidades-saude/`);
+    const unidades = await response.json();
+    
+    const selects = [
+      document.getElementById('unidade_saude'),
+      document.getElementById('plano_parto_entregue_por_unidade')
+    ];
+
+    selects.forEach(select => {
+      if (!select) return;
+      
+      // Preservar a primeira opção (Selecione... ou Nao cadastrado)
+      const firstOption = select.options[0];
+      const currentValue = select.value;
+      select.innerHTML = '';
+      select.appendChild(firstOption);
+
+      unidades.forEach(u => {
+        const option = document.createElement('option');
+        option.value = u.nome;
+        option.textContent = u.nome;
+        select.appendChild(option);
+      });
+
+      // Restaurar valor se necessário (especialmente para o padrão "Nao cadastrado")
+      if (currentValue) select.value = currentValue;
+
+      // Implementar filtro de teclado customizado
+      select.addEventListener('keydown', (e) => {
+        if (e.key.length === 1 && e.key.match(/[a-z0-9]/i)) {
+          e.preventDefault();
+          const char = e.key.toLowerCase();
+          
+          // Encontrar a melhor opção ignorando prefixos comuns
+          const prefixes = ['ubs', 'upa', 'ama', 'ps', 'hospital', 'unidade'];
+          let bestMatchIndex = -1;
+          
+          for (let i = 1; i < select.options.length; i++) {
+            let text = select.options[i].textContent.toLowerCase();
+            
+            // Remover prefixos para o teste do filtro
+            let cleanText = text;
+            for (const p of prefixes) {
+              if (cleanText.startsWith(p + ' ')) {
+                cleanText = cleanText.replace(p + ' ', '').trim();
+                break;
+              }
+            }
+            
+            if (cleanText.startsWith(char)) {
+              bestMatchIndex = i;
+              break;
+            }
+          }
+          
+          if (bestMatchIndex !== -1) {
+            select.selectedIndex = bestMatchIndex;
+            // Disparar evento de mudança se necessário
+            select.dispatchEvent(new Event('change'));
+          }
+        }
+      });
+    });
+  } catch (error) {
+    console.error('Erro ao carregar unidades de saúde:', error);
+  }
+}
+
 const today = new Date().toISOString().split('T')[0];
 document.getElementById('dum').setAttribute('max', today);
 document.getElementById('dpp').setAttribute('min', today);
 document.getElementById('proxima_avaliacao').setAttribute('min', today);
+carregarUnidadesSaude();
 updateProgress();

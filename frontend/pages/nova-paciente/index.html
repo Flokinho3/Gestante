@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="../../layout.css">
 <link rel="stylesheet" href="main.css">
-<script src="main.js"></script>
+<script src="main.js" defer></script>
 </head>
 <body>
 
@@ -50,15 +50,8 @@
           </div>
           <div class="form-group required">
             <label>Unidade de Saúde</label>
-            <select id="unidade_saude">
+            <select id="unidade_saude" required>
               <option value="">Selecione a unidade</option>
-              <option value="UBS Centro">UBS Centro</option>
-              <option value="UBS Norte">UBS Norte</option>
-              <option value="UBS Sul">UBS Sul</option>
-              <option value="UBS Leste">UBS Leste</option>
-              <option value="UBS Oeste">UBS Oeste</option>
-              <option value="AMA/PS">AMA/PS</option>
-              <option value="Hospital">Hospital</option>
             </select>
           </div>
         </div>
@@ -137,11 +130,7 @@
           <div class="form-group">
             <label>Plano de parto foi entregue por qual unidade?</label>
             <select id="plano_parto_entregue_por_unidade">
-              <option value="Nenhuma">Selecione...</option>
-              <option value="UBS Centro">UBS Centro</option>
-              <option value="UBS Norte">UBS Norte</option>
-              <option value="UBS Sul">UBS Sul</option>
-              <option value="AMA/PS">AMA/PS</option>
+              <option value="Nao cadastrado" selected>Nao cadastrado</option>
             </select>
           </div>
         </div>

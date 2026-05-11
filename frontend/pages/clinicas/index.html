@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidades de Saúde — GestanteSaúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../../layout.css">
+<link rel="stylesheet" href="main.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<div class="main">
+  <!-- List View -->
+  <div id="clinicas-list-view">
+    <header class="topbar">
+      <div class="topbar-title">Unidades <span>de Saúde</span></div>
+      <div class="topbar-actions">
+        <button class="btn-primary" onclick="showWizard()">
+          <i class="fa-solid fa-plus"></i> Cadastrar clínica
+        </button>
+      </div>
+    </header>
+
+    <div class="canvas">
+      <div class="card">
+        <div class="card-header">
+          <div><span id="clinicas-count">0</span> unidades cadastradas</div>
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="clinica-search" class="search-input" type="text" placeholder="Buscar por nome ou tipo...">
+          </div>
+        </div>
+        <div id="clinicas-list">
+          <div style="padding:40px; text-align:center; color:var(--neutral-400)">
+            <i class="fa-solid fa-spinner fa-spin"></i> Carregando unidades...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wizard View (Hidden by default) -->
+  <div id="clinicas-wizard-view" style="display:none">
+    <header class="topbar">
+      <div class="topbar-title">Nova Unidade de Saúde</div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="hideWizard()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="canvas">
+      <div class="wizard-container">
+        <div class="wizard-header">
+          <h1>Cadastro de Unidade de Saúde</h1>
+          <p>Preencha os dados abaixo para cadastrar uma nova unidade no sistema</p>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+          </div>
+          <div class="progress-text">
+            Passo <span id="stepNum">1</span> de <span id="totalSteps">5</span>
+          </div>
+        </div>
+
+        <div class="step-card" id="stepCard">
+          <!-- Step 1: Informações Básicas -->
+          <div class="step" data-step="1">
+            <h2>Informações Básicas</h2>
+            <div class="form-group required">
+              <label>Nome da Unidade</label>
+              <input type="text" id="nome" placeholder="Ex: UBS Centro" required>
+            </div>
+            <div class="form-group required">
+              <label>Tipo de Unidade</label>
+              <select id="tipo" required>
+                <option value="">Selecione o tipo</option>
+                <option value="UBS">UBS (Unidade Básica de Saúde)</option>
+                <option value="AMA">AMA (Assistência Médica Ambulatorial)</option>
+                <option value="PS">PS (Pronto Socorro)</option>
+                <option value="Hospital">Hospital</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 2: Localização -->
+          <div class="step" data-step="2" style="display:none">
+            <h2>Localização</h2>
+            <div class="form-group">
+              <label>Endereço Completo</label>
+              <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade">
+            </div>
+          </div>
+
+          <!-- Step 3: Contato -->
+          <div class="step" data-step="3" style="display:none">
+            <h2>Contato</h2>
+            <div class="form-group">
+              <label>Telefone</label>
+              <input type="text" id="telefone" placeholder="(00) 00000-0000">
+            </div>
+            <div class="form-group">
+              <label>E-mail</label>
+              <input type="email" id="email" placeholder="unidade@exemplo.com">
+            </div>
+          </div>
+
+          <!-- Step 4: Responsável -->
+          <div class="step" data-step="4" style="display:none">
+            <h2>Responsável</h2>
+            <div class="form-group">
+              <label>Nome do Responsável</label>
+              <input type="text" id="responsavel" placeholder="Nome do coordenador ou diretor">
+            </div>
+          </div>
+
+          <!-- Step 5: Resumo -->
+          <div class="step" data-step="5" style="display:none">
+            <h2>Resumo do Cadastro</h2>
+            <div class="summary-grid" id="summaryGrid">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+
+          <!-- Success -->
+          <div class="step" data-step="6" style="display:none">
+            <div class="success-message">
+              <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+              <h2>Unidade Cadastrada!</h2>
+              <p>A unidade de saúde foi cadastrada com sucesso.</p>
+              <button class="btn-primary" onclick="hideWizard(true)">
+                <i class="fa-solid fa-list"></i> Voltar para a lista
+              </button>
+            </div>
+          </div>
+
+          <div class="wizard-nav">
+            <button class="btn-primary btn-back" id="btnBack" onclick="prevStep()" style="display:none">
+              <i class="fa-solid fa-arrow-left"></i> Voltar
+            </button>
+            <button class="btn-next" id="btnNext" onclick="nextStep()">
+              Próximo <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

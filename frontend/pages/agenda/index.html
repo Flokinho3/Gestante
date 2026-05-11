@@ -3,40 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agenda</title>
-  <link rel="stylesheet" href="../../layout.css">
-  <style>
-    body { 
-      margin: 0; 
-      min-height: 100vh; 
-      display: flex; 
-      flex-direction: column;
-      align-items: center; 
-      justify-content: center;
-      font-family: system-ui, -apple-system, sans-serif; 
-      background: linear-gradient(180deg, #fff0f3, #eef4ff); 
-      color: #2f2f3a; 
-      padding: var(--layout-padding);
-      box-sizing: border-box;
-    }
-    .balloon { 
-      max-width: var(--layout-max-width); 
-      width: 100%;
-      background: #fff; 
-      border: 1px solid #ffd6de; 
-      border-radius: 18px; 
-      padding: 22px 26px; 
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); 
-      text-align: center; 
-    }
-    .balloon strong { display: block; font-size: 24px; margin-bottom: 6px; color: #d93660; }
-    .balloon p { margin: 0; font-size: 16px; color: #6b6b7a; }
-  </style>
+  <title>Agenda — GestanteSaude</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="main.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <div class="balloon">
-    <strong>Agenda</strong>
-    <p>Agenda em desenvolvimento.</p>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="btn" onclick="window.location.href='../dashboard/index.html'"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+      <div class="topbar-title">Agenda de <em>Consultas</em></div>
+      <button class="btn btn-primary" onclick="abrirModalNovoAgendamento()"><i class="fa-solid fa-plus"></i> Novo Agendamento</button>
+    </div>
+
+    <div class="card calendar-card">
+      <div class="calendar-header">
+        <button class="btn btn-icon" onclick="mudarMes(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="calendar-title" id="calendar-title">Maio 2026</div>
+        <button class="btn btn-icon" onclick="mudarMes(1)"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="calendar-weekdays">
+        <div>Dom</div>
+        <div>Seg</div>
+        <div>Ter</div>
+        <div>Qua</div>
+        <div>Qui</div>
+        <div>Sex</div>
+        <div>Sab</div>
+      </div>
+      <div class="calendar-grid" id="calendar-grid">
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" onclick="fecharModais(event)">
+    <div class="modal" id="modal-agendamentos" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-data-title">Agendamentos</h3>
+        <button class="btn btn-icon" onclick="fecharModais()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-agendamentos-list">
+      </div>
+    </div>
+
+    <div class="modal" id="modal-paciente" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Informacoes da Paciente</h3>
+        <button class="btn btn-icon" onclick="fecharModalPaciente()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-paciente-info">
+      </div>
+    </div>
+
+    <div class="modal" id="modal-novo" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Novo Agendamento</h3>
+        <button class="btn btn-icon" onclick="fecharModais()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-novo-agendamento">
+          <div class="form-group">
+            <label for="paciente-select">Paciente</label>
+            <select id="paciente-select" required>
+              <option value="">Selecione uma paciente</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="data-agendamento">Data</label>
+            <input type="date" id="data-agendamento" required>
+          </div>
+          <div class="form-group">
+            <label for="hora-agendamento">Hora</label>
+            <input type="time" id="hora-agendamento" required>
+          </div>
+          <div class="form-group">
+            <label for="descricao-agendamento">Descricao (opcional)</label>
+            <textarea id="descricao-agendamento" rows="2"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn" onclick="fecharModais()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 </body>
 </html>

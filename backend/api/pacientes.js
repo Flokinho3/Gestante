@@ -30,7 +30,8 @@ function serializePaciente(p) {
 
 router.get('/', (req, res) => {
   const service = new PacienteService();
-  const pacientes = service.listarAtivas();
+  const unidade = req.query.unidade;
+  const pacientes = service.listarAtivas(unidade);
   res.json(pacientes.map(serializePaciente));
 });
 

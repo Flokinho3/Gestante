@@ -2,7 +2,11 @@ import db from '../core/database.js';
 import { createPaciente } from '../models/paciente.js';
 
 export class PacienteRepository {
-  listarAtivas() {
+  listarAtivas(unidade = null) {
+    if (unidade) {
+      const rows = db.prepare('SELECT * FROM pacientes WHERE ativa = 1 AND observacoes = ?').all(unidade);
+      return rows.map(createPaciente);
+    }
     const rows = db.prepare('SELECT * FROM pacientes WHERE ativa = 1').all();
     return rows.map(createPaciente);
   }

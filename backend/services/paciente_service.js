@@ -5,8 +5,8 @@ export class PacienteService {
     this.repo = new PacienteRepository();
   }
 
-  listarAtivas() {
-    return this.repo.listarAtivas();
+  listarAtivas(unidade = null) {
+    return this.repo.listarAtivas(unidade);
   }
 
   buscarPorId(pacienteId) {

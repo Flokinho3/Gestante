@@ -897,6 +897,10 @@
         Alertas
         <span class="nav-badge" style="background:var(--rose-500)">3</span>
       </button>
+      <button class="nav-item" onclick="navigate('clinicas', this)">
+        <div class="nav-icon"><i class="fa-solid fa-file-waveform"></i></div>
+        Clínicas
+      </button>
     </div>
 
     <div class="sidebar-section">
@@ -970,6 +974,7 @@ const titleMap = {
   exames: 'Exames <span>laboratoriais</span>',
   perfil: 'Prontuário <span>clínico</span>',
   relatorios: 'Relatórios <span>clínicos</span>',
+  clinicas: 'Unidades <span>de saúde</span>',
   configuracoes: 'Configurações <span>do sistema</span>',
 };
 
@@ -982,6 +987,7 @@ const pageMap = {
   exames: 'pages/exames/index.html?embed=1',
   perfil: 'pages/perfil/index.html?embed=1',
   relatorios: 'pages/relatorios/index.html?embed=1',
+  clinicas: 'pages/clinicas/index.html?embed=1',
   configuracoes: 'pages/configuracoes/index.html?embed=1',
 };
 

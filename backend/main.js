@@ -9,13 +9,19 @@ import { settings } from './core/config.js';
 import db from './core/database.js';
 import { PACIENTE_SCHEMA } from './models/paciente.js';
 import { USUARIO_SCHEMA } from './models/usuario.js';
+import { UNIDADE_SAUDE_SCHEMA } from './models/unidade_saude.js';
+import { AGENDAMENTO_SCHEMA } from './models/agendamento.js';
 
 import authRouter from './api/auth.js';
 import syncRouter from './api/sync.js';
 import pacientesRouter from './api/pacientes.js';
+import unidadesSaudeRouter from './api/unidades_saude.js';
+import agendamentosRouter from './api/agendamentos.js';
 
 db.exec(PACIENTE_SCHEMA);
 db.exec(USUARIO_SCHEMA);
+db.exec(UNIDADE_SAUDE_SCHEMA);
+db.exec(AGENDAMENTO_SCHEMA);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -30,6 +36,8 @@ app.use(express.json());
 app.use('/api/auth', authRouter);
 app.use('/api/sync', syncRouter);
 app.use('/api/pacientes', pacientesRouter);
+app.use('/api/unidades-saude', unidadesSaudeRouter);
+app.use('/api/agendamentos', agendamentosRouter);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
