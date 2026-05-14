@@ -1,25 +1,54 @@
 {
   "appId": "com.gestantesaude.app",
-  "productName": "GestanteSaúde",
+  "productName": "GestanteSaude",
   "directories": {
-    "output": "build/electron"
+    "output": "dist"
   },
+  "asar": true,
   "files": [
-    "electron/main.js",
-    "electron/preload.js",
-    "build/frontend/**/*",
-    "backend/**/*"
+    "electron/**/*"
+  ],
+  "extraResources": [
+    {
+      "from": "backend",
+      "to": "backend",
+      "filter": [
+        "**/*"
+      ]
+    },
+    {
+      "from": "backend/node_modules",
+      "to": "backend/node_modules",
+      "filter": [
+        "**/*"
+      ]
+    },
+    {
+      "from": "build/frontend",
+      "to": "frontend",
+      "filter": [
+        "**/*"
+      ]
+    }
   ],
   "extraMetadata": {
     "main": "electron/main.js"
   },
+  "icon": "build/icon.png",
+  "win": {
+    "target": [
+      "portable"
+    ],
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "GestanteSaude-Core.exe"
+  },
   "mac": {
     "target": "dmg"
   },
-  "win": {
-    "target": "nsis"
-  },
   "linux": {
     "target": "AppImage"
-  }
+  },
+  "npmRebuild": false
 }

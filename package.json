@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "NODE_ENV=development electron electron/main.js --dev --no-sandbox",
     "start": "electron electron/main.js --no-sandbox",
-    "start:backend": "node backend/main.js"
+    "start:backend": "node backend/main.js",
+    "build": "node scripts/build.js"
   },
   "devDependencies": {
     "electron": "^42.0.0"

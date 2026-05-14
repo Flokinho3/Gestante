@@ -25,7 +25,12 @@ db.exec(AGENDAMENTO_SCHEMA);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const FRONTEND_DIR = resolve(__dirname, '..', 'frontend');
+const FRONTEND_DIR_CANDIDATES = [
+  resolve(__dirname, '..', 'build', 'frontend'),
+  resolve(__dirname, '..', 'frontend'),
+];
+
+const FRONTEND_DIR = FRONTEND_DIR_CANDIDATES.find((dir) => existsSync(dir));
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -43,7 +48,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-if (existsSync(FRONTEND_DIR)) {
+if (FRONTEND_DIR) {
   app.use(express.static(FRONTEND_DIR));
 
   const fallback = (req, res, next) => {

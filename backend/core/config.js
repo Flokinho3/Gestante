@@ -1,6 +1,7 @@
-import { resolve, dirname } from 'path';
+import { resolve, dirname, join } from 'path';
 import { fileURLToPath } from 'url';
-import { existsSync } from 'fs';
+import { existsSync, mkdirSync } from 'fs';
+import { homedir } from 'os';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -9,18 +10,40 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const ROOT_DIR = resolve(__dirname, '..', '..');
-const LEGACY_DB_PATH = resolve(ROOT_DIR, 'gestante.db');
-const BACKEND_DB_PATH = resolve(ROOT_DIR, 'backend', 'bd', 'gestante.db');
-const DEFAULT_DB_PATH = existsSync(LEGACY_DB_PATH) ? LEGACY_DB_PATH : BACKEND_DB_PATH;
+
+function findDocumentsDir() {
+  const home = homedir();
+  const candidates = [
+    join(home, 'Documents'),
+    join(home, 'Documentos'),
+    join(home, 'OneDrive', 'Documentos'),
+    join(home, 'OneDrive', 'Documents'),
+  ];
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate;
+  }
+  return home;
+}
+
+function resolveDataDir() {
+  if (process.env.GESTANTE_DATA_DIR) return process.env.GESTANTE_DATA_DIR;
+  const dir = join(findDocumentsDir(), 'GestanteSaude', 'data');
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  return dir;
+}
 
 function resolveDbPath(val) {
-  // Strip sqlite:/// prefix if present (legacy from Python/SQLAlchemy config)
   return val.replace(/^sqlite:\/\//, '');
+}
+
+function defaultDbPath() {
+  const dataDir = resolveDataDir();
+  return join(dataDir, 'gestante.db');
 }
 
 export const settings = {
   appName: process.env.APP_NAME || 'GestanteSaúde',
-  databaseUrl: resolveDbPath(process.env.DATABASE_URL || DEFAULT_DB_PATH),
+  databaseUrl: resolveDbPath(process.env.DATABASE_URL || defaultDbPath()),
   secretKey: process.env.SECRET_KEY || 'super-secret-key-change-in-production',
   algorithm: process.env.ALGORITHM || 'HS256',
   accessTokenExpireMinutes: parseInt(process.env.ACCESS_TOKEN_EXPIRE_MINUTES || '480', 10),
